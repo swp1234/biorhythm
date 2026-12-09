@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a1a">
 <title>Biorhythm Calculator — Know Your Peak Days Free</title>
 <meta name="description" content="Enter your birthday and instantly see today's physical, emotional & intellectual biorhythm. Free calculator with beautiful charts — find your best days now!">
-    <meta name="dateModified" content="2026-11-15">
+    <meta name="dateModified" content="2026-12-09">
 <meta name="keywords" content="바이오리듬, biorhythm, 운세, 건강리듬, 신체리듬, 감성리듬, 지성리듬, 바이오리듬 계산기">
 <link rel="canonical" href="https://dopabrain.com/biorhythm/">
 
@@ -486,6 +486,60 @@ body{
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
 }
+.bio-matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid rgba(108, 92, 231, 0.22);
+  border-radius: 12px;
+}
+.bio-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+.bio-matrix-table th,
+.bio-matrix-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: top;
+}
+.bio-matrix-table th {
+  background: rgba(108, 92, 231, 0.14);
+  color: var(--text);
+  font-weight: 700;
+}
+.bio-matrix-table tr:last-child td { border-bottom: 0; }
+.bio-lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.bio-lab-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(108, 92, 231, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: border-color 0.2s, background 0.2s;
+}
+.bio-lab-card:hover {
+  border-color: var(--accent2);
+  background: rgba(108, 92, 231, 0.18);
+}
+.bio-lab-card strong { font-size: 13.5px; color: var(--text); }
+.bio-lab-card span { font-size: 12px; color: var(--text2); }
 
   </style>
     <!-- Schema.org - FAQPage -->
@@ -663,7 +717,7 @@ body{
 
   <!-- Footer -->
   
-<div style="max-width:760px;margin:20px auto;padding:0 16px;box-sizing:border-box;"><section class="bm-tool-bridge" data-bm-tool-bridge="1" data-bm-bridge-kind="wellness" data-tool-slug="wellness-lab" aria-label="Daily 60-Second Mind Check-In & 60 Wellness Labs"><div class="bm-tool-bridge-copy"><span class="bm-tool-bridge-badge">60 FREE WELLNESS LABS</span><h3>Daily 60-Second Mind Check-In & 60 Wellness Labs</h3><p>Track real daily energy, tension, and brain fog locally alongside your rhythm chart.</p></div><a class="bm-tool-bridge-cta" href="/portal/tools/daily-mind-checkin.html?source=app_biorhythm_bridge">Open Free Lab →</a></section></div>
+<div style="max-width:760px;margin:20px auto;padding:0 16px;box-sizing:border-box;"><section class="bm-tool-bridge" data-bm-tool-bridge="1" data-bm-bridge-kind="wellness" data-tool-slug="wellness-lab" aria-label="Daily 60-Second Mind Check-In & 220 Wellness Labs"><div class="bm-tool-bridge-copy"><span class="bm-tool-bridge-badge">220 FREE WELLNESS LABS</span><h3>Daily 60-Second Mind Check-In & 220 Wellness Labs</h3><p>Track real daily energy, tension, and brain fog locally alongside your rhythm chart.</p></div><a class="bm-tool-bridge-cta" href="/portal/tools/daily-mind-checkin.html?source=app_biorhythm_bridge">Open Free Lab →</a></section></div>
 <footer class="app-footer">
     <a href="https://dopabrain.com/portal/" class="footer-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
@@ -686,6 +740,56 @@ body{
         <li><strong data-i18n="guide.emotionalCycle">Emotional Cycle (28 Days):</strong> <span data-i18n="guide.emotionalDesc">Influences mood swings, nervous system sensitivity, creativity, and empathy.</span></li>
         <li><strong data-i18n="guide.intellectualCycle">Intellectual Cycle (33 Days):</strong> <span data-i18n="guide.intellectualDesc">Shapes analytical thinking, mental alertness, memory recall, and logical decision-making.</span></li>
       </ul>
+
+      <h3 class="about-section-heading" data-i18n="guide.matrixTitle">Cycle Phase Action Matrix</h3>
+      <div class="bio-matrix-wrap">
+        <table class="bio-matrix-table">
+          <thead>
+            <tr>
+              <th data-i18n="guide.colPhase">Phase</th>
+              <th data-i18n="guide.colPhysical">Physical (23d)</th>
+              <th data-i18n="guide.colEmotional">Emotional (28d)</th>
+              <th data-i18n="guide.colIntellectual">Intellectual (33d)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="guide.phasePeak">Peak (+50% to +100%)</strong></td>
+              <td data-i18n="guide.peakPhys">Schedule stamina workouts, active errands, and demanding physical tasks.</td>
+              <td data-i18n="guide.peakEmot">Great window for difficult conversations, creative expression, and social connection.</td>
+              <td data-i18n="guide.peakIntel">Tackle deep analytical work, study sessions, and complex decisions.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="guide.phaseCrit">Transition (~0% Critical)</strong></td>
+              <td data-i18n="guide.critPhys">Pace physical exertion, hydrate well, and avoid rushing repetitive tasks.</td>
+              <td data-i18n="guide.critEmot">Pause 90 seconds before reacting; double-check tone in sensitive messages.</td>
+              <td data-i18n="guide.critIntel">Re-read important numbers/contracts and rely on written checklists.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="guide.phaseLow">Recharge (-100% to -50%)</strong></td>
+              <td data-i18n="guide.lowPhys">Prioritize earlier sleep, light stretching, and restorative recovery.</td>
+              <td data-i18n="guide.lowEmot">Protect quiet boundaries, lower social stimulation, and journal gently.</td>
+              <td data-i18n="guide.lowIntel">Clear routine admin, organize notes, and let ideas incubate without pressure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="about-section-heading" data-i18n="guide.labsTitle">Matched Daily Energy &amp; Sleep Labs</h3>
+      <div class="bio-lab-grid">
+        <a href="/portal/tools/daily-mind-checkin.html?lang=en&amp;source=biorhythm_guide" class="bio-lab-card" data-base-href="/portal/tools/daily-mind-checkin.html">
+          <strong data-i18n="guide.lab1Title">Daily 60-Second Mind Check-In</strong>
+          <span data-i18n="guide.lab1Desc">Log real energy, tension &amp; brain fog alongside your cycle chart</span>
+        </a>
+        <a href="/portal/tools/sleep-chronotype-reset.html?lang=en&amp;source=biorhythm_guide" class="bio-lab-card" data-base-href="/portal/tools/sleep-chronotype-reset.html">
+          <strong data-i18n="guide.lab2Title">Sleep Cycle &amp; Circadian Reset</strong>
+          <span data-i18n="guide.lab2Desc">Align 90-minute sleep windows with your natural energy dips</span>
+        </a>
+        <a href="/portal/tools/morning-energy-architect.html?lang=en&amp;source=biorhythm_guide" class="bio-lab-card" data-base-href="/portal/tools/morning-energy-architect.html">
+          <strong data-i18n="guide.lab3Title">Morning Energy Architect</strong>
+          <span data-i18n="guide.lab3Desc">Build a 15-minute morning focus ramp for transition days</span>
+        </a>
+      </div>
 
       <h3 class="about-section-heading faq-heading" data-i18n="guide.faqTitle">Frequently Asked Questions</h3>
       <div class="faq-item about-faq-item">
@@ -1245,6 +1349,10 @@ const LANG = {
   for (const [lang, label] of Object.entries(skipToMainData)) {
     if (LANG[lang]) LANG[lang]['accessibility.skipToMain'] = label;
   }
+  const matrixData = {"en":{"guide.matrixTitle":"Cycle Phase Action Matrix","guide.colPhase":"Phase","guide.colPhysical":"Physical (23d)","guide.colEmotional":"Emotional (28d)","guide.colIntellectual":"Intellectual (33d)","guide.phasePeak":"Peak (+50% to +100%)","guide.peakPhys":"Schedule stamina workouts, active errands, and demanding physical tasks.","guide.peakEmot":"Great window for difficult conversations, creative expression, and social connection.","guide.peakIntel":"Tackle deep analytical work, study sessions, and complex decisions.","guide.phaseCrit":"Transition (~0% Critical)","guide.critPhys":"Pace physical exertion, hydrate well, and avoid rushing repetitive tasks.","guide.critEmot":"Pause 90 seconds before reacting; double-check tone in sensitive messages.","guide.critIntel":"Re-read important numbers/contracts and rely on written checklists.","guide.phaseLow":"Recharge (-100% to -50%)","guide.lowPhys":"Prioritize earlier sleep, light stretching, and restorative recovery.","guide.lowEmot":"Protect quiet boundaries, lower social stimulation, and journal gently.","guide.lowIntel":"Clear routine admin, organize notes, and let ideas incubate without pressure.","guide.labsTitle":"Matched Daily Energy & Sleep Labs","guide.lab1Title":"Daily 60-Second Mind Check-In","guide.lab1Desc":"Log real energy, tension & brain fog alongside your cycle chart","guide.lab2Title":"Sleep Cycle & Circadian Reset","guide.lab2Desc":"Align 90-minute sleep windows with your natural energy dips","guide.lab3Title":"Morning Energy Architect","guide.lab3Desc":"Build a 15-minute morning focus ramp for transition days"},"ko":{"guide.matrixTitle":"주기 구간별 실천 매트릭스","guide.colPhase":"구간","guide.colPhysical":"신체 (23일)","guide.colEmotional":"감성 (28일)","guide.colIntellectual":"지성 (33일)","guide.phasePeak":"최고조 (+50% ~ +100%)","guide.peakPhys":"유산소·근력 운동이나 체력이 필요한 일정을 배치하기 좋습니다.","guide.peakEmot":"중요한 대화, 창작 활동, 대인 소통이 자연스럽게 풀리는 시기입니다.","guide.peakIntel":"고난도 분석, 학습, 중요한 의사결정에 집중하기 좋습니다.","guide.phaseCrit":"전환기 (~0% 주의일)","guide.critPhys":"무리한 운동 속도를 늦추고 수분 보충과 충분한 휴식을 챙기세요.","guide.critEmot":"반응하기 전 90초 숨을 고르고 민감한 메시지는 다시 한 번 읽어보세요.","guide.critIntel":"계약·숫자·일정은 체크리스트로 이중 확인하세요.","guide.phaseLow":"재충전기 (-100% ~ -50%)","guide.lowPhys":"취침 시간을 30분 앞당기고 가벼운 스트레칭으로 회복을 우선하세요.","guide.lowEmot":"혼자만의 조용한 경계를 지키고 불필요한 감정 소모를 줄이세요.","guide.lowIntel":"가벼운 루틴 정리, 메모 정돈 등 부담 없는 작업 위주로 진행하세요.","guide.labsTitle":"함께 쓰기 좋은 데일리 에너지·수면 랩","guide.lab1Title":"데일리 60초 마인드 체크인","guide.lab1Desc":"바이오리듬과 함께 오늘의 실제 에너지·긴장·브레인포그 기록하기","guide.lab2Title":"수면 사이클 & 서카디언 리셋","guide.lab2Desc":"90분 수면 주기를 저조·전환기 컨디션에 맞춰 설계하기","guide.lab3Title":"모닝 에너지 아키텍트","guide.lab3Desc":"전환기 날에도 흔들리지 않는 15분 아침 집중 루틴 만들기"},"zh":{"guide.matrixTitle":"三大周期阶段行动矩阵","guide.colPhase":"阶段","guide.colPhysical":"体力 (23天)","guide.colEmotional":"情绪 (28天)","guide.colIntellectual":"智力 (33天)","guide.phasePeak":"高潮期 (+50% ~ +100%)","guide.peakPhys":"适合安排耐力运动、体力任务与户外活动。","guide.peakEmot":"适合深入沟通、创意表达与建立人际连接。","guide.peakIntel":"适合攻克深度分析、专注学习与关键决策。","guide.phaseCrit":"临界转换日 (~0%)","guide.critPhys":"放慢高强度节奏，注意补水，避免仓促操作。","guide.critEmot":"情绪回应前先停顿90秒，发出敏感消息前复核语气。","guide.critIntel":"核对关键数字与条款，借助书面清单防止疏漏。","guide.phaseLow":"休整期 (-100% ~ -50%)","guide.lowPhys":"优先早睡、轻柔拉伸与温和恢复，不过度透支。","guide.lowEmot":"保护安静边界、减少社交过载，可用书写整理情绪。","guide.lowIntel":"处理常规事务、归档笔记，给灵感留出酝酿空间。","guide.labsTitle":"配套每日精力与睡眠实验室","guide.lab1Title":"每日60秒情绪精力打卡","guide.lab1Desc":"结合生物节律曲线，本地记录每日真实精力与脑雾状态","guide.lab2Title":"睡眠周期与昼夜节律重置","guide.lab2Desc":"把90分钟睡眠周期与低谷期恢复日程对齐","guide.lab3Title":"晨间精力启动规划器","guide.lab3Desc":"在节律转换日建立15分钟平稳晨间专注坡道"},"ja":{"guide.matrixTitle":"周期フェーズ別アクション表","guide.colPhase":"フェーズ","guide.colPhysical":"身体 (23日)","guide.colEmotional":"感情 (28日)","guide.colIntellectual":"知性 (33日)","guide.phasePeak":"高調期 (+50%〜+100%)","guide.peakPhys":"持久力を使う運動や体力を要する予定に向いています。","guide.peakEmot":"大切な対話や創作、人とのつながりを深める好機です。","guide.peakIntel":"深い分析作業、学習、重要な意思決定に最適です。","guide.phaseCrit":"転換日 (~0% 要注意)","guide.critPhys":"負荷を落とし、水分補給と丁寧なペース配分を心がけましょう。","guide.critEmot":"反応する前に90秒一呼吸置き、連絡文面を見直しましょう。","guide.critIntel":"数値や契約の確認を二重チェックし、チェックリストを活用しましょう。","guide.phaseLow":"充電期 (-100%〜-50%)","guide.lowPhys":"早めの就寝と軽いストレッチで回復を最優先にしましょう。","guide.lowEmot":"静かな境界線を守り、対人刺激を減らして内省しましょう。","guide.lowIntel":"定型業務やメモ整理を中心にし、無理なくアイデアを温めましょう。","guide.labsTitle":"あわせて使えるエネルギー・睡眠ラボ","guide.lab1Title":"毎日60秒マインドチェックイン","guide.lab1Desc":"リズム表とあわせて日々の体感エネルギーや緊張をローカル記録","guide.lab2Title":"睡眠サイクル＆概日リズムリセット","guide.lab2Desc":"90分睡眠サイクルを低調期の回復スケジュールに合わせる","guide.lab3Title":"モーニング・エネルギー設計","guide.lab3Desc":"転換日でも集中しやすい15分の朝ルーティンを作成"},"es":{"guide.matrixTitle":"Matriz de Acción por Fase del Ciclo","guide.colPhase":"Fase","guide.colPhysical":"Físico (23d)","guide.colEmotional":"Emocional (28d)","guide.colIntellectual":"Intelectual (33d)","guide.phasePeak":"Pico (+50% a +100%)","guide.peakPhys":"Programa entrenamientos exigentes, recados activos y tareas físicas.","guide.peakEmot":"Buen momento para conversaciones clave, arte y conexión social.","guide.peakIntel":"Aborda análisis profundos, estudio y decisiones complejas.","guide.phaseCrit":"Transición (~0% Crítico)","guide.critPhys":"Modera el esfuerzo, hidrátate bien y evita prisas en tareas repetitivas.","guide.critEmot":"Pausa 90 segundos antes de responder; revisa el tono de mensajes sensibles.","guide.critIntel":"Relee cifras o contratos importantes y apóyate en listas escritas.","guide.phaseLow":"Recarga (-100% a -50%)","guide.lowPhys":"Prioriza dormir antes, estiramientos suaves y recuperación física.","guide.lowEmot":"Cuida tus límites tranquilos, reduce estímulos y escribe un diario breve.","guide.lowIntel":"Ordena tareas rutinarias y notas sin exigir máxima velocidad mental.","guide.labsTitle":"Laboratorios de Energía y Sueño Emparejados","guide.lab1Title":"Check-In Mental Diario de 60 Segundos","guide.lab1Desc":"Registra energía real, tensión y niebla mental junto a tu gráfico","guide.lab2Title":"Reset de Ciclo de Sueño y Circadiano","guide.lab2Desc":"Alinea ventanas de sueño de 90 minutos con tus caídas de energía","guide.lab3Title":"Arquitecto de Energía Matinal","guide.lab3Desc":"Crea una rampa de enfoque matutina de 15 minutos en días críticos"},"pt":{"guide.matrixTitle":"Matriz de Ação por Fase do Ciclo","guide.colPhase":"Fase","guide.colPhysical":"Físico (23d)","guide.colEmotional":"Emocional (28d)","guide.colIntellectual":"Intelectual (33d)","guide.phasePeak":"Pico (+50% a +100%)","guide.peakPhys":"Agende treinos de resistência, tarefas ativas e demandas físicas.","guide.peakEmot":"Ótima janela para conversas difíceis, expressão criativa e conexão.","guide.peakIntel":"Encare análises profundas, sessões de estudo e decisões complexas.","guide.phaseCrit":"Transição (~0% Crítico)","guide.critPhys":"Diminua o ritmo físico, hidrate-se bem e evite pressa.","guide.critEmot":"Pause 90 segundos antes de reagir; revise o tom em mensagens sensíveis.","guide.critIntel":"Releia números e contratos importantes usando checklists escritos.","guide.phaseLow":"Recarga (-100% a -50%)","guide.lowPhys":"Priorize dormir mais cedo, alongamento leve e recuperação.","guide.lowEmot":"Proteja limites silenciosos, reduza estímulos sociais e faça journaling.","guide.lowIntel":"Organize tarefas de rotina e anotações sem pressão cognitiva.","guide.labsTitle":"Laboratórios de Energia e Sono Combinados","guide.lab1Title":"Check-In Mental Diário de 60 Segundos","guide.lab1Desc":"Registre energia real, tensão e névoa mental junto ao seu gráfico","guide.lab2Title":"Reset de Ciclo do Sono e Circadiano","guide.lab2Desc":"Alinhe janelas de 90 minutos de sono com suas quedas de energia","guide.lab3Title":"Arquiteto de Energia Matinal","guide.lab3Desc":"Monte uma rampa de foco matinal de 15 minutos para dias críticos"},"de":{"guide.matrixTitle":"Aktions-Matrix nach Zyklusphase","guide.colPhase":"Phase","guide.colPhysical":"Körperlich (23T)","guide.colEmotional":"Emotional (28T)","guide.colIntellectual":"Geistig (33T)","guide.phasePeak":"Hoch (+50 % bis +100 %)","guide.peakPhys":"Plane Ausdauertraining, aktive Erledigungen und körperliche Aufgaben.","guide.peakEmot":"Gute Phase für klärende Gespräche, Kreativität und Begegnungen.","guide.peakIntel":"Ideal für tiefe Analyse, Lernphasen und komplexe Entscheidungen.","guide.phaseCrit":"Übergang (~0 % Kritisch)","guide.critPhys":"Tempo drosseln, ausreichend trinken und Hektik vermeiden.","guide.critEmot":"90 Sekunden pausieren, bevor du reagierst; heikle Nachrichten gegenlesen.","guide.critIntel":"Wichtige Zahlen/Verträge doppelt prüfen und Checklisten nutzen.","guide.phaseLow":"Erholung (-100 % bis -50 %)","guide.lowPhys":"Früher schlafen gehen, leicht dehnen und Regeneration priorisieren.","guide.lowEmot":"Ruhige Grenzen schützen, Reize senken und sanft reflektieren.","guide.lowIntel":"Routineaufgaben abarbeiten, Notizen ordnen und Ideen reifen lassen.","guide.labsTitle":"Passende Tagesenergie- & Schlaf-Labs","guide.lab1Title":"Täglicher 60-Sekunden-Mind-Check","guide.lab1Desc":"Echte Energie, Spannung und Brain Fog neben deiner Kurve notieren","guide.lab2Title":"Schlafzyklus- & Zirkadian-Reset","guide.lab2Desc":"90-Minuten-Schlaffenster auf deine Energie-Tiefs abstimmen","guide.lab3Title":"Morgen-Energie-Architekt","guide.lab3Desc":"15-Minuten-Fokusrampe für sensible Übergangstage aufbauen"},"fr":{"guide.matrixTitle":"Matrice d’Action par Phase du Cycle","guide.colPhase":"Phase","guide.colPhysical":"Physique (23j)","guide.colEmotional":"Émotionnel (28j)","guide.colIntellectual":"Intellectuel (33j)","guide.phasePeak":"Sommet (+50 % à +100 %)","guide.peakPhys":"Planifiez sport d’endurance, sorties actives et tâches exigeantes.","guide.peakEmot":"Fenêtre idéale pour échanges profonds, créativité et lien social.","guide.peakIntel":"Abordez analyses complexes, apprentissage et décisions stratégiques.","guide.phaseCrit":"Transition (~0 % Critique)","guide.critPhys":"Ralentissez l’effort, hydratez-vous bien et évitez la précipitation.","guide.critEmot":"Faites une pause de 90s avant de réagir ; relisez vos messages sensibles.","guide.critIntel":"Relisez chiffres et contrats clés avec une checklist écrite.","guide.phaseLow":"Recharge (-100 % à -50 %)","guide.lowPhys":"Couchez-vous plus tôt, étirez-vous doucement et récupérez.","guide.lowEmot":"Protégez votre calme, réduisez la stimulation sociale et écrivez.","guide.lowIntel":"Triez vos tâches courantes et notes sans pression mentale.","guide.labsTitle":"Labos Énergie & Sommeil Associés","guide.lab1Title":"Bilan Mental Quotidien 60 Secondes","guide.lab1Desc":"Notez énergie réelle, tension et brouillard mental avec votre courbe","guide.lab2Title":"Reset Cycle du Sommeil & Circadien","guide.lab2Desc":"Alignez des fenêtres de 90 min sur vos baisses naturelles d’énergie","guide.lab3Title":"Architecte d’Énergie Matinale","guide.lab3Desc":"Créez une rampe de concentration de 15 min les jours critiques"},"id":{"guide.matrixTitle":"Matriks Aksi Fase Siklus","guide.colPhase":"Fase","guide.colPhysical":"Fisik (23h)","guide.colEmotional":"Emosional (28h)","guide.colIntellectual":"Intelektual (33h)","guide.phasePeak":"Puncak (+50% s/d +100%)","guide.peakPhys":"Jadwalkan olahraga stamina dan aktivitas fisik yang menuntut.","guide.peakEmot":"Momen tepat untuk obrolan penting, kreativitas, dan koneksi sosial.","guide.peakIntel":"Kerjakan analisis mendalam, belajar, dan keputusan kompleks.","guide.phaseCrit":"Transisi (~0% Kritis)","guide.critPhys":"Atur tempo aktivitas fisik, cukup minum, hindari terburu-buru.","guide.critEmot":"Jeda 90 detik sebelum bereaksi; periksa nada pesan sensitif.","guide.critIntel":"Baca ulang angka atau kontrak penting dengan daftar periksa.","guide.phaseLow":"Pemulihan (-100% s/d -50%)","guide.lowPhys":"Tidur lebih awal, peregangan ringan, dan utamakan pemulihan.","guide.lowEmot":"Jaga batas tenang, kurangi stimulasi sosial, dan tulis jurnal.","guide.lowIntel":"Rapikan tugas rutin dan catatan tanpa memaksakan ide berat.","guide.labsTitle":"Lab Energi & Tidur Harian Terkait","guide.lab1Title":"Check-In Pikiran Harian 60 Detik","guide.lab1Desc":"Catat energi nyata, ketegangan & kabut otak bersama grafik siklus","guide.lab2Title":"Reset Siklus Tidur & Sirkadian","guide.lab2Desc":"Selaraskan jendela tidur 90 menit dengan penurunan energi alami","guide.lab3Title":"Arsitek Energi Pagi","guide.lab3Desc":"Bangun jalur fokus pagi 15 menit untuk hari transisi"},"tr":{"guide.matrixTitle":"Döngü Fazı Eylem Matrisi","guide.colPhase":"Faz","guide.colPhysical":"Fiziksel (23g)","guide.colEmotional":"Duygusal (28g)","guide.colIntellectual":"Entelektüel (33g)","guide.phasePeak":"Zirve (+%50 ile +%100)","guide.peakPhys":"Dayanıklılık antrenmanı ve aktif fiziksel işleri planlayın.","guide.peakEmot":"Zor konuşmalar, yaratıcılık ve sosyal bağlar için verimli zaman.","guide.peakIntel":"Derin analiz, çalışma oturumları ve karmaşık kararlar için ideal.","guide.phaseCrit":"Geçiş (~%0 Kritik)","guide.critPhys":"Tempoyu düşürün, iyi su için ve acele etmekten kaçının.","guide.critEmot":"Tepki vermeden 90 saniye bekleyin; hassas mesajların tonunu kontrol edin.","guide.critIntel":"Önemli sayıları ve sözleşmeleri yazılı kontrol listesiyle yeniden okuyun.","guide.phaseLow":"Şarj (-%100 ile -%50)","guide.lowPhys":"Erken uyku, hafif esneme ve dinlenmeye öncelik verin.","guide.lowEmot":"Sakin sınırlarınızı koruyun, sosyal uyaranı azaltın ve günlük tutun.","guide.lowIntel":"Rutin işleri ve notları baskı olmadan düzenleyin.","guide.labsTitle":"Eşleşen Günlük Enerji ve Uyku Araçları","guide.lab1Title":"Günlük 60 Saniyelik Zihin Kontrolü","guide.lab1Desc":"Gerçek enerji, gerginlik ve zihin sisini grafikle birlikte kaydedin","guide.lab2Title":"Uyku Döngüsü ve Sirkadiyen Sıfırlama","guide.lab2Desc":"90 dakikalık uyku pencerelerini doğal düşüşlere göre hizalayın","guide.lab3Title":"Sabah Enerjisi Mimarı","guide.lab3Desc":"Geçiş günleri için 15 dakikalık sabah odaklanma rutini kurun"},"hi":{"guide.matrixTitle":"चक्र चरण कार्य मैट्रिक्स","guide.colPhase":"चरण","guide.colPhysical":"शारीरिक (23 दिन)","guide.colEmotional":"भावनात्मक (28 दिन)","guide.colIntellectual":"बौद्धिक (33 दिन)","guide.phasePeak":"चरम (+50% से +100%)","guide.peakPhys":"सहनशक्ति व्यायाम और सक्रिय शारीरिक कार्य निर्धारित करें।","guide.peakEmot":"कठिन बातचीत, रचनात्मक अभिव्यक्ति और सामाजिक जुड़ाव के लिए उत्तम समय।","guide.peakIntel":"गहन विश्लेषण, अध्ययन और जटिल निर्णय लेने का सही समय।","guide.phaseCrit":"संक्रमण (~0% महत्वपूर्ण)","guide.critPhys":"गति धीमी रखें, पानी पिएँ और जल्दबाज़ी से बचें।","guide.critEmot":"प्रतिक्रिया से पहले 90 सेकंड रुकें; संवेदनशील संदेश दोबारा जाँचें।","guide.critIntel":"मुख्य आँकड़े और समझौते लिखित चेकलिस्ट से दोबारा पढ़ें।","guide.phaseLow":"पुनर्प्राप्ति (-100% से -50%)","guide.lowPhys":"जल्दी नींद, हल्की स्ट्रेचिंग और आराम को प्राथमिकता दें।","guide.lowEmot":"शांत सीमाएँ बनाए रखें, सामाजिक शोर घटाएँ और जर्नल लिखें।","guide.lowIntel":"नियमित कार्य और नोट्स व्यवस्थित करें, मानसिक दबाव न डालें।","guide.labsTitle":"मिलते-जुलते दैनिक ऊर्जा और नींद लैब","guide.lab1Title":"दैनिक 60-सेकंड माइंड चेक-इन","guide.lab1Desc":"अपने चार्ट के साथ वास्तविक ऊर्जा, तनाव और ब्रेन फॉग दर्ज करें","guide.lab2Title":"स्लीप साइकल और सर्कैडियन रीसेट","guide.lab2Desc":"90-मिनट के नींद चक्र को ऊर्जा गिरावट के साथ संरेखित करें","guide.lab3Title":"मॉर्निंग एनर्जी आर्किटेक्ट","guide.lab3Desc":"संक्रमण दिनों के लिए 15-मिनट का सुबह का फोकस रूटीन बनाएँ"},"ru":{"guide.matrixTitle":"Матрица действий по фазам цикла","guide.colPhase":"Фаза","guide.colPhysical":"Физический (23д)","guide.colEmotional":"Эмоциональный (28д)","guide.colIntellectual":"Интеллектуальный (33д)","guide.phasePeak":"Пик (+50% до +100%)","guide.peakPhys":"Планируйте тренировки на выносливость и активные дела.","guide.peakEmot":"Удачное окно для важных разговоров, творчества и общения.","guide.peakIntel":"Беритесь за глубокий анализ, учёбу и сложные решения.","guide.phaseCrit":"Переход (~0% критический)","guide.critPhys":"Сбавьте темп нагрузок, пейте воду и не спешите в рутине.","guide.critEmot":"Пауза 90 секунд перед реакцией; перечитывайте тон важных писем.","guide.critIntel":"Перепроверяйте цифры и договоры по письменному чек-листу.","guide.phaseLow":"Восстановление (-100% до -50%)","guide.lowPhys":"Ложитесь спать раньше, делайте мягкую растяжку и отдыхайте.","guide.lowEmot":"Берегите личные границы, снизьте шум и ведите короткий дневник.","guide.lowIntel":"Разбирайте рутину и заметки без давления на концентрацию.","guide.labsTitle":"Подходящие лаборатории энергии и сна","guide.lab1Title":"Ежедневный 60-секундный чек-ин","guide.lab1Desc":"Отмечайте реальную энергию, напряжение и туман в голове","guide.lab2Title":"Сброс циклов сна и биоритмов","guide.lab2Desc":"Согласуйте 90-минутные циклы сна с естественными спадами","guide.lab3Title":"Архитектор утренней энергии","guide.lab3Desc":"Создайте 15-минутный утренний старт фокуса для переходных дней"}};
+  for (const [lang, dict] of Object.entries(matrixData)) {
+    if (LANG[lang]) Object.assign(LANG[lang], dict);
+  }
   for (const [lang, dict] of Object.entries(extraData)) {
     if (LANG[lang]) {
       Object.assign(LANG[lang], dict);
@@ -1297,7 +1405,7 @@ window.i18n = {
 
 function preserveLanguageLinks(){
   var lang = currentLang;
-  var relatedCards = document.querySelectorAll('a[href*="/life-in-numbers/"], a[href*="/bmi-calculator/"], a[href*="/stress-check/"], a[href*="/dream-fortune/"]');
+  var relatedCards = document.querySelectorAll('a[href*="/life-in-numbers/"], a[href*="/bmi-calculator/"], a[href*="/stress-check/"], a[href*="/dream-fortune/"], .bio-lab-card, .bm-tool-bridge-cta');
   relatedCards.forEach(function(card){
     var rawHref = card.getAttribute('href');
     if(!rawHref) return;
@@ -1306,7 +1414,7 @@ function preserveLanguageLinks(){
       if(lang){
         url.searchParams.set('lang', lang);
       }
-      url.searchParams.set('source', 'biorhythm_result');
+      if(!url.searchParams.get('source')) url.searchParams.set('source', 'biorhythm_result');
       card.href = url.pathname + url.search;
     } catch(e) {}
     if(!card.__ctaBound){
