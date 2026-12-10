@@ -821,7 +821,7 @@ body{
     <a href="/life-in-numbers/" data-base-href="/life-in-numbers/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🔢</span><span data-i18n="related.lifeInNumbers" style="font-size:12px;font-weight:600;color:#a0a0b8;">Life in Numbers</span></a>
     <a href="/bmi-calculator/" data-base-href="/bmi-calculator/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">📏</span><span data-i18n="related.bmiCalculator" style="font-size:12px;font-weight:600;color:#a0a0b8;">BMI Calculator</span></a>
     <a href="/stress-check/" data-base-href="/stress-check/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">💆</span><span data-i18n="related.stressCheck" style="font-size:12px;font-weight:600;color:#a0a0b8;">Stress Check</span></a>
-    <a href="/dream-fortune/" data-base-href="/dream-fortune/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🌙</span><span data-i18n="related.dreamFortune" style="font-size:12px;font-weight:600;color:#a0a0b8;">Dream Fortune</span></a>
+    <a href="/future-self/" data-base-href="/future-self/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🔮</span><span style="font-size:12px;font-weight:600;color:#a0a0b8;">Future Self</span></a>
   </div>
 </div>
 <script src="/portal/js/cross-promo.js" defer></script>
@@ -1405,7 +1405,7 @@ window.i18n = {
 
 function preserveLanguageLinks(){
   var lang = currentLang;
-  var relatedCards = document.querySelectorAll('a[href*="/life-in-numbers/"], a[href*="/bmi-calculator/"], a[href*="/stress-check/"], a[href*="/dream-fortune/"], .bio-lab-card, .bm-tool-bridge-cta');
+  var relatedCards = document.querySelectorAll('a[href*="/life-in-numbers/"], a[href*="/bmi-calculator/"], a[href*="/stress-check/"], a[href*="/future-self/"], .bio-lab-card, .bm-tool-bridge-cta');
   relatedCards.forEach(function(card){
     var rawHref = card.getAttribute('href');
     if(!rawHref) return;
