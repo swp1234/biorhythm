@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biorhythm-v4-matrix-bridge225';
+const CACHE_NAME = 'biorhythm-v5-matrix-bridge225';
 const ASSETS = [
   './',
   './index.html',
