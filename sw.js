@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biorhythm-v12-fortune-theme';
+const CACHE_NAME = 'biorhythm-v13-fortune-theme';
 const ASSETS = [
   './',
   './index.html',
