@@ -1322,6 +1322,7 @@ const LANG = {
 })();
 
 
+Object.entries({"ko": "10년 후의 나", "en": "10 Years From Now", "zh": "10年后的你", "hi": "10 साल बाद", "ru": "10 лет спустя", "ja": "10年後のあなた", "es": "10 Años en el Futuro", "pt": "10 Anos no Futuro", "id": "10 Tahun Kemudian", "tr": "10 Yıl Sonra", "de": "In 10 Jahren", "fr": "10 Ans Plus Tard"}).forEach(([l, name]) => { LANG[l]['related.FutureSelfName'] = name; });
 const urlLang = new URLSearchParams(window.location.search || '').get('lang');
 let currentLang = (urlLang && LANG[urlLang]) ? urlLang : (localStorage.getItem('bio-lang') || (navigator.language||'en').slice(0,2));
 if(!LANG[currentLang]) currentLang = 'en';
