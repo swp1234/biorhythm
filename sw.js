@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biorhythm-v16-day-buttons';
+const CACHE_NAME = 'biorhythm-v17-day-buttons';
 const ASSETS = [
   './',
   './index.html',

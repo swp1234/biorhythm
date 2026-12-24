@@ -83,7 +83,7 @@
     "faq3Q": "Q: What is a \"critical day\"?",
     "faq3A": "A: The day a curve crosses 0%. The theory calls it a day of change. It does not mean something bad will happen.",
     "faq4Q": "Q: Is my birth date saved or sent anywhere?",
-    "faq4A": "A: It is not sent. Every calculation runs in your browser.",
+    "faq4A": "A: It is never sent. It stays only in this browser so you do not have to type it again.",
     "reviewDate": "Last updated: December 2026",
     "reviewTeam": "DopaBrain editorial",
     "matrixTitle": "Cycle Phase Action Matrix",
@@ -116,5 +116,8 @@
     "title": "Stress Level Check & 7-Day Plan",
     "desc": "Check your current stress balance across 5 areas and build a private 7-day reset plan.",
     "cta": "Take Stress Check →"
-  }
+  },
+  "transitionDesc": "The wave is crossing zero. The theory calls this a day of change.",
+  "dayPrev": "Day before",
+  "dayNext": "Day after"
 }
