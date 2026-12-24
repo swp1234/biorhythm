@@ -231,12 +231,12 @@ body{
   position:relative;width:40px;height:22px;border-radius:11px;
   background:var(--bg3);cursor:pointer;transition:background .2s;flex-shrink:0;
 }
-.toggle-switch.on{background:var(--accent)}
+.on .toggle-switch{background:var(--accent)}
 .toggle-switch::after{
   content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;
   border-radius:50%;background:#fff;transition:transform .2s;
 }
-.toggle-switch.on::after{transform:translateX(18px)}
+.on .toggle-switch::after{transform:translateX(18px)}
 .compat-input{margin-top:12px;display:none}
 .compat-input.show{display:block}
 
@@ -533,7 +533,8 @@ body{
 .bio-lab-card strong { font-size: 13.5px; color: var(--text); }
 .bio-lab-card span { font-size: 12px; color: var(--text2); }
 
-  </style>
+  .compat-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--text2);font:inherit;font-size:15px;cursor:pointer}.compat-result{margin:0 0 24px;padding:16px;border:1px solid currentColor;border-radius:12px;text-align:center}.compat-result h2{margin:0 0 4px;font-size:18px}.compat-total{font-size:18px}.compat-total strong{font-size:28px}.compat-result ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}.day-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}.day-nav button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}.day-nav button:disabled{opacity:.45;cursor:default}.reading-note{max-width:36em;margin:0 auto 16px;color:var(--text2);font-size:14px;line-height:1.6;text-align:center}button.critical-item{width:100%;min-height:44px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+</style>
     <!-- Schema.org - FAQPage -->
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
@@ -554,7 +555,7 @@ body{
 
 <div class="stars-container" id="stars"></div>
 
-<div class="app-shell" id="main-content">
+<div class="app-shell" id="main-content" role="main">
   <!-- Theme Toggle -->
   <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☀️</button>
   
@@ -599,12 +600,11 @@ body{
       <button class="btn-calculate" id="btnCalc" data-i18n="calculate">Calculate</button>
     </div>
     <div class="compat-toggle">
-      <div class="toggle-switch" id="compatToggle"></div>
-      <label for="compatToggle" data-i18n="compatLabel">Compatibility Mode</label>
+      <button type="button" class="compat-button" id="compatToggle" aria-expanded="false" aria-controls="compatSection"><span class="toggle-switch" aria-hidden="true"></span><span data-i18n="compatLabel">Compatibility Mode</span></button>
     </div>
     <div class="compat-input" id="compatSection">
       <div class="input-group" style="margin-top:4px">
-        <label class="input-label" data-i18n="partnerLabel">Partner's Birthdate</label>
+        <label class="input-label" for="partnerDate" data-i18n="partnerLabel">Partner's Birthdate</label>
         <input type="date" class="date-input" id="partnerDate" max="">
       </div>
     </div>
@@ -626,9 +626,18 @@ body{
     </div>
   </div>
 
+  <!-- Compatibility -->
+  <div class="compat-result" id="compatResult" aria-live="polite" hidden></div>
+
   <!-- Reading -->
   <div class="reading-section" id="readingSection">
-    <div class="reading-date" id="readingDate"></div>
+    <div class="reading-date" id="readingDate" aria-live="polite"></div>
+    <div class="day-nav">
+      <button type="button" id="dayPrev">‹ <span data-i18n="dayPrev">Day before</span></button>
+      <button type="button" id="dayToday" data-i18n="today">Today</button>
+      <button type="button" id="dayNext"><span data-i18n="dayNext">Day after</span> ›</button>
+    </div>
+    <p class="reading-note" data-i18n="guide.boundary">This is a reflection tool for fun. It gives no medical diagnosis and does not predict how your day will go.</p>
     <div class="reading-grid" id="readingGrid"></div>
   </div>
 
@@ -642,14 +651,8 @@ body{
   <div class="share-section" id="shareSection">
     <button class="btn-share" id="btnShare">📤 <span data-i18n="share">Share Result</span></button>
     <div class="share-buttons" id="share-section" style="display:none">
-        <button class="share-btn share-story" id="saveCardBtn" aria-label="Save Story Card">
+        <button class="share-btn share-story" id="saveCardBtn">
             <span>📸</span> <span data-i18n="share.saveCard">Save Story Card</span>
-        </button>
-        <button class="share-btn share-twitter" id="shareTwitterBtn" aria-label="Share on Twitter">
-            <span>𝕏</span> <span data-i18n="share.twitter">Twitter</span>
-        </button>
-        <button class="share-btn share-url" id="shareUrlBtn" aria-label="Copy URL">
-            <span data-i18n="share.copyUrl">📋 Copy URL</span>
         </button>
     </div>
     <canvas id="shareCanvas" width="1080" height="1920" style="display:none;"></canvas>
@@ -661,7 +664,7 @@ body{
             <div class="next-step-main">
                 <span class="next-step-emoji" aria-hidden="true">⚡</span>
                 <div class="next-step-content">
-                    <h4 class="next-step-title" data-i18n="nextStep.title">Stress Level Check &amp; 7-Day Plan</h4>
+                    <h2 class="next-step-title" data-i18n="nextStep.title">Stress Level Check &amp; 7-Day Plan</h2>
                     <p class="next-step-desc" data-i18n="nextStep.desc">Check your current stress balance across 5 areas and build a private 7-day reset plan.</p>
                 </div>
             </div>
@@ -696,40 +699,6 @@ body{
         <li><strong data-i18n="guide.intellectualCycle">Intellectual Cycle (33 Days):</strong> <span data-i18n="guide.intellectualDesc">In this theory, linked to analysis, attention and memory.</span></li>
       </ul>
 
-      <h3 class="about-section-heading" data-i18n="guide.matrixTitle">Cycle Phase Action Matrix</h3>
-      <div class="bio-matrix-wrap">
-        <table class="bio-matrix-table">
-          <thead>
-            <tr>
-              <th data-i18n="guide.colPhase">Phase</th>
-              <th data-i18n="guide.colPhysical">Physical (23d)</th>
-              <th data-i18n="guide.colEmotional">Emotional (28d)</th>
-              <th data-i18n="guide.colIntellectual">Intellectual (33d)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong data-i18n="guide.phasePeak">Peak (+50% to +100%)</strong></td>
-              <td data-i18n="guide.peakPhys">Schedule stamina workouts, active errands, and demanding physical tasks.</td>
-              <td data-i18n="guide.peakEmot">Great window for difficult conversations, creative expression, and social connection.</td>
-              <td data-i18n="guide.peakIntel">Tackle deep analytical work, study sessions, and complex decisions.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="guide.phaseCrit">Transition (~0% Critical)</strong></td>
-              <td data-i18n="guide.critPhys">Pace physical exertion, hydrate well, and avoid rushing repetitive tasks.</td>
-              <td data-i18n="guide.critEmot">Pause 90 seconds before reacting; double-check tone in sensitive messages.</td>
-              <td data-i18n="guide.critIntel">Re-read important numbers/contracts and rely on written checklists.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="guide.phaseLow">Recharge (-100% to -50%)</strong></td>
-              <td data-i18n="guide.lowPhys">Prioritize earlier sleep, light stretching, and restorative recovery.</td>
-              <td data-i18n="guide.lowEmot">Protect quiet boundaries, lower social stimulation, and journal gently.</td>
-              <td data-i18n="guide.lowIntel">Clear routine admin, organize notes, and let ideas incubate without pressure.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
       <h3 class="about-section-heading" data-i18n="guide.labsTitle">Matched Daily Energy &amp; Sleep Labs</h3>
       <div class="bio-lab-grid">
         <a href="/portal/tools/daily-mind-checkin.html?lang=en&amp;source=biorhythm_guide" class="bio-lab-card" data-base-href="/portal/tools/daily-mind-checkin.html">
@@ -753,7 +722,7 @@ body{
       </div>
       <div class="faq-item about-faq-item">
         <strong class="about-faq-q" data-i18n="guide.faq4Q">Q: Is my birth date saved or sent anywhere?</strong>
-        <p class="about-faq-a" data-i18n="guide.faq4A">A: It is not sent. Every calculation runs in your browser.</p>
+        <p class="about-faq-a" data-i18n="guide.faq4A">A: It is never sent. It stays only in this browser so you do not have to type it again.</p>
       </div>
 
       <div class="about-review-meta">
@@ -783,40 +752,40 @@ if ('serviceWorker' in navigator) {
 const LANG = {
   ko:{title:'바이오리듬 계산기',subtitle:'생년월일로 오늘의 신체·감성·지성 리듬을 확인하세요',birthLabel:'생년월일',calculate:'리듬 확인',compatLabel:'궁합 모드',partnerLabel:'상대 생년월일',graphTitle:'바이오리듬 그래프',physical:'신체',emotional:'감성',intellectual:'지성',criticalTitle:'⚡ 주의가 필요한 날',share:'결과 공유',loader:'로딩 중...',ad:'광고 영역',today:'오늘',
     statusHigh:'최고조',statusMid:'보통',statusLow:'저조',statusCritical:'전환기',
-    descPhysicalHigh:'에너지가 넘치는 날! 운동과 도전적인 활동에 적합합니다.',descPhysicalMid:'평범한 컨디션입니다. 무리하지 마세요.',descPhysicalLow:'피로가 쌓이기 쉬운 시기입니다. 충분한 휴식이 필요합니다.',descPhysicalCritical:'신체 리듬이 전환되는 날입니다. 무리한 활동을 피하세요.',
-    descEmotionalHigh:'감성이 풍부한 날! 창작 활동과 소통에 좋습니다.',descEmotionalMid:'감정이 안정적입니다. 평소처럼 지내세요.',descEmotionalLow:'감정 기복이 있을 수 있습니다. 명상이나 산책을 추천합니다.',descEmotionalCritical:'감성 리듬이 전환됩니다. 중요한 결정은 내일로 미루세요.',
-    descIntellectualHigh:'두뇌 회전이 빠른 날! 학습과 분석에 최적입니다.',descIntellectualMid:'보통 수준의 집중력입니다.',descIntellectualLow:'집중력이 떨어질 수 있습니다. 단순한 작업에 집중하세요.',descIntellectualCritical:'지성 리듬이 전환됩니다. 중요한 시험이나 발표는 피하세요.',
+    descPhysicalHigh:'에너지가 넘치는 날! 운동과 도전적인 활동에 적합합니다.',descPhysicalMid:'평범한 컨디션입니다. 무리하지 마세요.',descPhysicalLow:'피로가 쌓이기 쉬운 시기입니다. 충분한 휴식이 필요합니다.',
+    descEmotionalHigh:'감성이 풍부한 날! 창작 활동과 소통에 좋습니다.',descEmotionalMid:'감정이 안정적입니다. 평소처럼 지내세요.',descEmotionalLow:'감정 기복이 있을 수 있습니다. 명상이나 산책을 추천합니다.',
+    descIntellectualHigh:'두뇌 회전이 빠른 날! 학습과 분석에 최적입니다.',descIntellectualMid:'보통 수준의 집중력입니다.',descIntellectualLow:'집중력이 떨어질 수 있습니다. 단순한 작업에 집중하세요.',
     criticalPhysical:'신체 리듬 전환기',criticalEmotional:'감성 리듬 전환기',criticalIntellectual:'지성 리듬 전환기',
     months:'1월,2월,3월,4월,5월,6월,7월,8월,9월,10월,11월,12월',dateFormat:'{m} {d}일',compatTitle:'궁합 결과',compatScore:'궁합 점수','related.title':'더 탐색하기','related.stressCheck':'스트레스 체크'},
   en:{title:'Biorhythm Calculator',subtitle:'Discover your physical, emotional & intellectual rhythms',birthLabel:'Date of Birth',calculate:'Calculate',compatLabel:'Compatibility Mode',partnerLabel:"Partner's Birthdate",graphTitle:'Biorhythm Graph',physical:'Physical',emotional:'Emotional',intellectual:'Intellectual',criticalTitle:'⚡ Critical Days',share:'Share Result',loader:'Loading...',ad:'Ad Space',today:'Today',
     statusHigh:'Peak',statusMid:'Moderate',statusLow:'Low',statusCritical:'Transition',
-    descPhysicalHigh:'High energy day! Great for exercise and physical challenges.',descPhysicalMid:'Average condition. Pace yourself.',descPhysicalLow:'Energy may be low. Rest and recover.',descPhysicalCritical:'Physical cycle is transitioning. Avoid strenuous activity.',
-    descEmotionalHigh:'Rich emotional day! Perfect for creativity and connection.',descEmotionalMid:'Emotionally stable. Carry on as usual.',descEmotionalLow:'Emotional fluctuations possible. Try meditation or a walk.',descEmotionalCritical:'Emotional transition day. Postpone major decisions.',
-    descIntellectualHigh:'Sharp mind today! Ideal for learning and analysis.',descIntellectualMid:'Average focus level.',descIntellectualLow:'Focus may waver. Stick to simple tasks.',descIntellectualCritical:'Intellectual transition. Avoid exams or presentations.',
+    descPhysicalHigh:'High energy day! Great for exercise and physical challenges.',descPhysicalMid:'Average condition. Pace yourself.',descPhysicalLow:'Energy may be low. Rest and recover.',
+    descEmotionalHigh:'Rich emotional day! Perfect for creativity and connection.',descEmotionalMid:'Emotionally stable. Carry on as usual.',descEmotionalLow:'Emotional fluctuations possible. Try meditation or a walk.',
+    descIntellectualHigh:'Sharp mind today! Ideal for learning and analysis.',descIntellectualMid:'Average focus level.',descIntellectualLow:'Focus may waver. Stick to simple tasks.',
     criticalPhysical:'Physical transition',criticalEmotional:'Emotional transition',criticalIntellectual:'Intellectual transition',
     months:'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec',dateFormat:'{m} {d}',compatTitle:'Compatibility',compatScore:'Score','related.title':'More to Explore','related.stressCheck':'Stress Check'},
   ja:{title:'バイオリズム計算機',subtitle:'誕生日から身体・感情・知性のリズムを確認',birthLabel:'生年月日',calculate:'計算する',compatLabel:'相性モード',partnerLabel:'相手の生年月日',graphTitle:'バイオリズムグラフ',physical:'身体',emotional:'感情',intellectual:'知性',criticalTitle:'⚡ 注意日',share:'共有',loader:'読み込み中...',ad:'広告',today:'今日',
     statusHigh:'最高潮',statusMid:'普通',statusLow:'低調',statusCritical:'転換期',
-    descPhysicalHigh:'エネルギーに満ちた日！運動に最適です。',descPhysicalMid:'平均的なコンディションです。',descPhysicalLow:'疲れやすい時期です。十分な休息を。',descPhysicalCritical:'身体リズムの転換日です。',
-    descEmotionalHigh:'感性豊かな日！創作活動に向いています。',descEmotionalMid:'感情は安定しています。',descEmotionalLow:'感情の浮き沈みがあるかも。',descEmotionalCritical:'感情リズムの転換日です。',
-    descIntellectualHigh:'頭の回転が速い日！学習に最適。',descIntellectualMid:'普通の集中力です。',descIntellectualLow:'集中力が落ちるかも。',descIntellectualCritical:'知性リズムの転換日です。',
+    descPhysicalHigh:'エネルギーに満ちた日！運動に最適です。',descPhysicalMid:'平均的なコンディションです。',descPhysicalLow:'疲れやすい時期です。十分な休息を。',
+    descEmotionalHigh:'感性豊かな日！創作活動に向いています。',descEmotionalMid:'感情は安定しています。',descEmotionalLow:'感情の浮き沈みがあるかも。',
+    descIntellectualHigh:'頭の回転が速い日！学習に最適。',descIntellectualMid:'普通の集中力です。',descIntellectualLow:'集中力が落ちるかも。',
     criticalPhysical:'身体リズム転換',criticalEmotional:'感情リズム転換',criticalIntellectual:'知性リズム転換',
     months:'1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月',dateFormat:'{m}{d}日',compatTitle:'相性結果',compatScore:'相性スコア','related.title':'さらに探索','related.stressCheck':'ストレスチェック'},
   zh:{title:'生物节律计算器',subtitle:'通过生日查看身体·情感·智力节律',birthLabel:'出生日期',calculate:'计算',compatLabel:'配对模式',partnerLabel:'对方出生日期',graphTitle:'生物节律图表',physical:'身体',emotional:'情感',intellectual:'智力',criticalTitle:'⚡ 需注意的日子',share:'分享结果',loader:'加载中...',ad:'广告位',today:'今天',
     statusHigh:'巅峰',statusMid:'一般',statusLow:'低迷',statusCritical:'转换期',
-    descPhysicalHigh:'精力充沛的一天！适合运动。',descPhysicalMid:'身体状态一般。',descPhysicalLow:'容易疲劳，注意休息。',descPhysicalCritical:'身体节律转换日。',
-    descEmotionalHigh:'情感丰富的一天！适合创作。',descEmotionalMid:'情绪稳定。',descEmotionalLow:'情绪可能波动。',descEmotionalCritical:'情感节律转换日。',
-    descIntellectualHigh:'思维敏捷！适合学习。',descIntellectualMid:'集中力一般。',descIntellectualLow:'注意力可能下降。',descIntellectualCritical:'智力节律转换日。',
+    descPhysicalHigh:'精力充沛的一天！适合运动。',descPhysicalMid:'身体状态一般。',descPhysicalLow:'容易疲劳，注意休息。',
+    descEmotionalHigh:'情感丰富的一天！适合创作。',descEmotionalMid:'情绪稳定。',descEmotionalLow:'情绪可能波动。',
+    descIntellectualHigh:'思维敏捷！适合学习。',descIntellectualMid:'集中力一般。',descIntellectualLow:'注意力可能下降。',
     criticalPhysical:'身体节律转换',criticalEmotional:'情感节律转换',criticalIntellectual:'智力节律转换',
     months:'1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月',dateFormat:'{m}{d}日',compatTitle:'配对结果',compatScore:'配对分数','related.title':'探索更多','related.stressCheck':'压力检测'},
-  es:{title:'Calculadora de Biorritmo',subtitle:'Descubre tus ritmos físico, emocional e intelectual',birthLabel:'Fecha de nacimiento',calculate:'Calcular',compatLabel:'Modo compatibilidad',partnerLabel:'Fecha de la pareja',graphTitle:'Gráfico de Biorritmo',physical:'Físico',emotional:'Emocional',intellectual:'Intelectual',criticalTitle:'⚡ Días críticos',share:'Compartir',loader:'Cargando...',ad:'Espacio publicitario',today:'Hoy',statusHigh:'Pico',statusMid:'Medio',statusLow:'Bajo',statusCritical:'Transición',descPhysicalHigh:'¡Día de mucha energía!',descPhysicalMid:'Condición normal.',descPhysicalLow:'Energía baja. Descansa.',descPhysicalCritical:'Transición física.',descEmotionalHigh:'¡Día emocionalmente rico!',descEmotionalMid:'Estable.',descEmotionalLow:'Fluctuaciones posibles.',descEmotionalCritical:'Transición emocional.',descIntellectualHigh:'¡Mente aguda!',descIntellectualMid:'Concentración normal.',descIntellectualLow:'La concentración puede bajar.',descIntellectualCritical:'Transición intelectual.',criticalPhysical:'Transición física',criticalEmotional:'Transición emocional',criticalIntellectual:'Transición intelectual',months:'Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic',dateFormat:'{d} {m}',compatTitle:'Compatibilidad',compatScore:'Puntuación','related.title':'Explorar más','related.stressCheck':'Test de Estrés'},
-  de:{title:'Biorhythmus-Rechner',subtitle:'Entdecke deine körperlichen, emotionalen & geistigen Rhythmen',birthLabel:'Geburtsdatum',calculate:'Berechnen',compatLabel:'Kompatibilitätsmodus',partnerLabel:'Geburtsdatum des Partners',graphTitle:'Biorhythmus-Grafik',physical:'Körperlich',emotional:'Emotional',intellectual:'Geistig',criticalTitle:'⚡ Kritische Tage',share:'Teilen',loader:'Laden...',ad:'Werbung',today:'Heute',statusHigh:'Hoch',statusMid:'Mittel',statusLow:'Niedrig',statusCritical:'Übergang',descPhysicalHigh:'Energiegeladener Tag!',descPhysicalMid:'Normaler Zustand.',descPhysicalLow:'Wenig Energie. Ruhe dich aus.',descPhysicalCritical:'Körperlicher Übergang.',descEmotionalHigh:'Emotional reicher Tag!',descEmotionalMid:'Stabil.',descEmotionalLow:'Schwankungen möglich.',descEmotionalCritical:'Emotionaler Übergang.',descIntellectualHigh:'Scharfer Verstand!',descIntellectualMid:'Normale Konzentration.',descIntellectualLow:'Konzentration könnte nachlassen.',descIntellectualCritical:'Geistiger Übergang.',criticalPhysical:'Körperlicher Übergang',criticalEmotional:'Emotionaler Übergang',criticalIntellectual:'Geistiger Übergang',months:'Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez',dateFormat:'{d}. {m}',compatTitle:'Kompatibilität',compatScore:'Punktzahl','related.title':'Mehr entdecken','related.stressCheck':'Stress-Check'},
-  fr:{title:'Calculateur de Biorythme',subtitle:'Découvrez vos rythmes physique, émotionnel et intellectuel',birthLabel:'Date de naissance',calculate:'Calculer',compatLabel:'Mode compatibilité',partnerLabel:'Date du partenaire',graphTitle:'Graphique du Biorythme',physical:'Physique',emotional:'Émotionnel',intellectual:'Intellectuel',criticalTitle:'⚡ Jours critiques',share:'Partager',loader:'Chargement...',ad:'Espace pub',today:"Aujourd'hui",statusHigh:'Sommet',statusMid:'Moyen',statusLow:'Bas',statusCritical:'Transition',descPhysicalHigh:"Journée pleine d'énergie!",descPhysicalMid:'Condition normale.',descPhysicalLow:'Énergie basse. Reposez-vous.',descPhysicalCritical:'Transition physique.',descEmotionalHigh:'Journée émotionnellement riche!',descEmotionalMid:'Stable.',descEmotionalLow:'Fluctuations possibles.',descEmotionalCritical:'Transition émotionnelle.',descIntellectualHigh:'Esprit vif!',descIntellectualMid:'Concentration normale.',descIntellectualLow:'La concentration peut baisser.',descIntellectualCritical:'Transition intellectuelle.',criticalPhysical:'Transition physique',criticalEmotional:'Transition émotionnelle',criticalIntellectual:'Transition intellectuelle',months:'Jan,Fév,Mar,Avr,Mai,Jun,Jul,Aoû,Sep,Oct,Nov,Déc',dateFormat:'{d} {m}',compatTitle:'Compatibilité',compatScore:'Score','related.title':'Explorer plus','related.stressCheck':'Bilan de Stress'},
-  pt:{title:'Calculadora de Biorritmo',subtitle:'Descubra seus ritmos físico, emocional e intelectual',birthLabel:'Data de nascimento',calculate:'Calcular',compatLabel:'Modo compatibilidade',partnerLabel:'Data do parceiro',graphTitle:'Gráfico de Biorritmo',physical:'Físico',emotional:'Emocional',intellectual:'Intelectual',criticalTitle:'⚡ Dias críticos',share:'Compartilhar',loader:'Carregando...',ad:'Espaço publicitário',today:'Hoje',statusHigh:'Pico',statusMid:'Médio',statusLow:'Baixo',statusCritical:'Transição',descPhysicalHigh:'Dia cheio de energia!',descPhysicalMid:'Condição normal.',descPhysicalLow:'Energia baixa. Descanse.',descPhysicalCritical:'Transição física.',descEmotionalHigh:'Dia emocionalmente rico!',descEmotionalMid:'Estável.',descEmotionalLow:'Flutuações possíveis.',descEmotionalCritical:'Transição emocional.',descIntellectualHigh:'Mente afiada!',descIntellectualMid:'Concentração normal.',descIntellectualLow:'A concentração pode cair.',descIntellectualCritical:'Transição intelectual.',criticalPhysical:'Transição física',criticalEmotional:'Transição emocional',criticalIntellectual:'Transição intelectual',months:'Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Dez',dateFormat:'{d} {m}',compatTitle:'Compatibilidade',compatScore:'Pontuação','related.title':'Explorar mais','related.stressCheck':'Teste de Estresse'},
-  ru:{title:'Калькулятор Биоритмов',subtitle:'Узнайте свои физические, эмоциональные и интеллектуальные ритмы',birthLabel:'Дата рождения',calculate:'Рассчитать',compatLabel:'Режим совместимости',partnerLabel:'Дата рождения партнёра',graphTitle:'График Биоритмов',physical:'Физический',emotional:'Эмоциональный',intellectual:'Интеллектуальный',criticalTitle:'⚡ Критические дни',share:'Поделиться',loader:'Загрузка...',ad:'Реклама',today:'Сегодня',statusHigh:'Пик',statusMid:'Средний',statusLow:'Низкий',statusCritical:'Переход',descPhysicalHigh:'День полон энергии!',descPhysicalMid:'Обычное состояние.',descPhysicalLow:'Мало энергии. Отдыхайте.',descPhysicalCritical:'Физический переход.',descEmotionalHigh:'Эмоционально насыщенный день!',descEmotionalMid:'Стабильно.',descEmotionalLow:'Возможны колебания.',descEmotionalCritical:'Эмоциональный переход.',descIntellectualHigh:'Острый ум сегодня!',descIntellectualMid:'Обычная концентрация.',descIntellectualLow:'Концентрация может снизиться.',descIntellectualCritical:'Интеллектуальный переход.',criticalPhysical:'Физический переход',criticalEmotional:'Эмоциональный переход',criticalIntellectual:'Интеллектуальный переход',months:'Янв,Фев,Мар,Апр,Май,Июн,Июл,Авг,Сен,Окт,Ноя,Дек',dateFormat:'{d} {m}',compatTitle:'Совместимость',compatScore:'Оценка','related.title':'Узнать больше','related.stressCheck':'Тест на стресс'},
-  hi:{title:'बायोरिदम कैलकुलेटर',subtitle:'अपनी शारीरिक, भावनात्मक और बौद्धिक लय जानें',birthLabel:'जन्म तिथि',calculate:'गणना करें',compatLabel:'अनुकूलता मोड',partnerLabel:'साथी की जन्म तिथि',graphTitle:'बायोरिदम ग्राफ',physical:'शारीरिक',emotional:'भावनात्मक',intellectual:'बौद्धिक',criticalTitle:'⚡ महत्वपूर्ण दिन',share:'साझा करें',loader:'लोड हो रहा है...',ad:'विज्ञापन',today:'आज',statusHigh:'चरम',statusMid:'मध्यम',statusLow:'निम्न',statusCritical:'संक्रमण',descPhysicalHigh:'ऊर्जा से भरपूर दिन!',descPhysicalMid:'सामान्य स्थिति।',descPhysicalLow:'कम ऊर्जा। आराम करें।',descPhysicalCritical:'शारीरिक संक्रमण।',descEmotionalHigh:'भावनात्मक रूप से समृद्ध!',descEmotionalMid:'स्थिर।',descEmotionalLow:'उतार-चढ़ाव संभव।',descEmotionalCritical:'भावनात्मक संक्रमण।',descIntellectualHigh:'तेज़ दिमाग!',descIntellectualMid:'सामान्य एकाग्रता।',descIntellectualLow:'एकाग्रता कम हो सकती है।',descIntellectualCritical:'बौद्धिक संक्रमण।',criticalPhysical:'शारीरिक संक्रमण',criticalEmotional:'भावनात्मक संक्रमण',criticalIntellectual:'बौद्धिक संक्रमण',months:'जन,फ़र,मार्च,अप्रै,मई,जून,जुल,अग,सित,अक्टू,नव,दिस',dateFormat:'{d} {m}',compatTitle:'अनुकूलता',compatScore:'अंक','related.title':'और खोजें','related.stressCheck':'स्ट्रेस चेक'},
-  id:{title:'Kalkulator Biorhythm',subtitle:'Temukan ritme fisik, emosional & intelektual Anda',birthLabel:'Tanggal Lahir',calculate:'Hitung',compatLabel:'Mode Kecocokan',partnerLabel:'Tanggal Lahir Pasangan',graphTitle:'Grafik Biorhythm',physical:'Fisik',emotional:'Emosional',intellectual:'Intelektual',criticalTitle:'⚡ Hari Kritis',share:'Bagikan',loader:'Memuat...',ad:'Iklan',today:'Hari ini',statusHigh:'Puncak',statusMid:'Sedang',statusLow:'Rendah',statusCritical:'Transisi',descPhysicalHigh:'Hari penuh energi!',descPhysicalMid:'Kondisi normal.',descPhysicalLow:'Energi rendah. Istirahat.',descPhysicalCritical:'Transisi fisik.',descEmotionalHigh:'Hari kaya emosi!',descEmotionalMid:'Stabil.',descEmotionalLow:'Fluktuasi mungkin terjadi.',descEmotionalCritical:'Transisi emosional.',descIntellectualHigh:'Pikiran tajam!',descIntellectualMid:'Konsentrasi normal.',descIntellectualLow:'Konsentrasi mungkin turun.',descIntellectualCritical:'Transisi intelektual.',criticalPhysical:'Transisi fisik',criticalEmotional:'Transisi emosional',criticalIntellectual:'Transisi intelektual',months:'Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des',dateFormat:'{d} {m}',compatTitle:'Kecocokan',compatScore:'Skor','related.title':'Jelajahi Lebih Lanjut','related.stressCheck':'Cek Stres'},
-  tr:{title:'Biyoritm Hesaplayıcı',subtitle:'Fiziksel, duygusal ve entelektüel ritimlerinizi keşfedin',birthLabel:'Doğum Tarihi',calculate:'Hesapla',compatLabel:'Uyumluluk Modu',partnerLabel:'Partnerin Doğum Tarihi',graphTitle:'Biyoritm Grafiği',physical:'Fiziksel',emotional:'Duygusal',intellectual:'Entelektüel',criticalTitle:'⚡ Kritik Günler',share:'Paylaş',loader:'Yükleniyor...',ad:'Reklam',today:'Bugün',statusHigh:'Zirve',statusMid:'Orta',statusLow:'Düşük',statusCritical:'Geçiş',descPhysicalHigh:'Enerji dolu gün!',descPhysicalMid:'Normal durum.',descPhysicalLow:'Düşük enerji. Dinlenin.',descPhysicalCritical:'Fiziksel geçiş.',descEmotionalHigh:'Duygusal açıdan zengin!',descEmotionalMid:'Stabil.',descEmotionalLow:'Dalgalanmalar olabilir.',descEmotionalCritical:'Duygusal geçiş.',descIntellectualHigh:'Keskin zihin!',descIntellectualMid:'Normal konsantrasyon.',descIntellectualLow:'Konsantrasyon düşebilir.',descIntellectualCritical:'Entelektüel geçiş.',criticalPhysical:'Fiziksel geçiş',criticalEmotional:'Duygusal geçiş',criticalIntellectual:'Entelektüel geçiş',months:'Oca,Şub,Mar,Nis,May,Haz,Tem,Ağu,Eyl,Eki,Kas,Ara',dateFormat:'{d} {m}',compatTitle:'Uyumluluk',compatScore:'Puan','related.title':'Daha Fazlasını Keşfet','related.stressCheck':'Stres Kontrolü'}
+  es:{title:'Calculadora de Biorritmo',subtitle:'Descubre tus ritmos físico, emocional e intelectual',birthLabel:'Fecha de nacimiento',calculate:'Calcular',compatLabel:'Modo compatibilidad',partnerLabel:'Fecha de la pareja',graphTitle:'Gráfico de Biorritmo',physical:'Físico',emotional:'Emocional',intellectual:'Intelectual',criticalTitle:'⚡ Días críticos',share:'Compartir',loader:'Cargando...',ad:'Espacio publicitario',today:'Hoy',statusHigh:'Pico',statusMid:'Medio',statusLow:'Bajo',statusCritical:'Transición',descPhysicalHigh:'¡Día de mucha energía!',descPhysicalMid:'Condición normal.',descPhysicalLow:'Energía baja. Descansa.',descEmotionalHigh:'¡Día emocionalmente rico!',descEmotionalMid:'Estable.',descEmotionalLow:'Fluctuaciones posibles.',descIntellectualHigh:'¡Mente aguda!',descIntellectualMid:'Concentración normal.',descIntellectualLow:'La concentración puede bajar.',criticalPhysical:'Transición física',criticalEmotional:'Transición emocional',criticalIntellectual:'Transición intelectual',months:'Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic',dateFormat:'{d} {m}',compatTitle:'Compatibilidad',compatScore:'Puntuación','related.title':'Explorar más','related.stressCheck':'Test de Estrés'},
+  de:{title:'Biorhythmus-Rechner',subtitle:'Entdecke deine körperlichen, emotionalen & geistigen Rhythmen',birthLabel:'Geburtsdatum',calculate:'Berechnen',compatLabel:'Kompatibilitätsmodus',partnerLabel:'Geburtsdatum des Partners',graphTitle:'Biorhythmus-Grafik',physical:'Körperlich',emotional:'Emotional',intellectual:'Geistig',criticalTitle:'⚡ Kritische Tage',share:'Teilen',loader:'Laden...',ad:'Werbung',today:'Heute',statusHigh:'Hoch',statusMid:'Mittel',statusLow:'Niedrig',statusCritical:'Übergang',descPhysicalHigh:'Energiegeladener Tag!',descPhysicalMid:'Normaler Zustand.',descPhysicalLow:'Wenig Energie. Ruhe dich aus.',descEmotionalHigh:'Emotional reicher Tag!',descEmotionalMid:'Stabil.',descEmotionalLow:'Schwankungen möglich.',descIntellectualHigh:'Scharfer Verstand!',descIntellectualMid:'Normale Konzentration.',descIntellectualLow:'Konzentration könnte nachlassen.',criticalPhysical:'Körperlicher Übergang',criticalEmotional:'Emotionaler Übergang',criticalIntellectual:'Geistiger Übergang',months:'Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez',dateFormat:'{d}. {m}',compatTitle:'Kompatibilität',compatScore:'Punktzahl','related.title':'Mehr entdecken','related.stressCheck':'Stress-Check'},
+  fr:{title:'Calculateur de Biorythme',subtitle:'Découvrez vos rythmes physique, émotionnel et intellectuel',birthLabel:'Date de naissance',calculate:'Calculer',compatLabel:'Mode compatibilité',partnerLabel:'Date du partenaire',graphTitle:'Graphique du Biorythme',physical:'Physique',emotional:'Émotionnel',intellectual:'Intellectuel',criticalTitle:'⚡ Jours critiques',share:'Partager',loader:'Chargement...',ad:'Espace pub',today:"Aujourd'hui",statusHigh:'Sommet',statusMid:'Moyen',statusLow:'Bas',statusCritical:'Transition',descPhysicalHigh:"Journée pleine d'énergie!",descPhysicalMid:'Condition normale.',descPhysicalLow:'Énergie basse. Reposez-vous.',descEmotionalHigh:'Journée émotionnellement riche!',descEmotionalMid:'Stable.',descEmotionalLow:'Fluctuations possibles.',descIntellectualHigh:'Esprit vif!',descIntellectualMid:'Concentration normale.',descIntellectualLow:'La concentration peut baisser.',criticalPhysical:'Transition physique',criticalEmotional:'Transition émotionnelle',criticalIntellectual:'Transition intellectuelle',months:'Jan,Fév,Mar,Avr,Mai,Jun,Jul,Aoû,Sep,Oct,Nov,Déc',dateFormat:'{d} {m}',compatTitle:'Compatibilité',compatScore:'Score','related.title':'Explorer plus','related.stressCheck':'Bilan de Stress'},
+  pt:{title:'Calculadora de Biorritmo',subtitle:'Descubra seus ritmos físico, emocional e intelectual',birthLabel:'Data de nascimento',calculate:'Calcular',compatLabel:'Modo compatibilidade',partnerLabel:'Data do parceiro',graphTitle:'Gráfico de Biorritmo',physical:'Físico',emotional:'Emocional',intellectual:'Intelectual',criticalTitle:'⚡ Dias críticos',share:'Compartilhar',loader:'Carregando...',ad:'Espaço publicitário',today:'Hoje',statusHigh:'Pico',statusMid:'Médio',statusLow:'Baixo',statusCritical:'Transição',descPhysicalHigh:'Dia cheio de energia!',descPhysicalMid:'Condição normal.',descPhysicalLow:'Energia baixa. Descanse.',descEmotionalHigh:'Dia emocionalmente rico!',descEmotionalMid:'Estável.',descEmotionalLow:'Flutuações possíveis.',descIntellectualHigh:'Mente afiada!',descIntellectualMid:'Concentração normal.',descIntellectualLow:'A concentração pode cair.',criticalPhysical:'Transição física',criticalEmotional:'Transição emocional',criticalIntellectual:'Transição intelectual',months:'Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Dez',dateFormat:'{d} {m}',compatTitle:'Compatibilidade',compatScore:'Pontuação','related.title':'Explorar mais','related.stressCheck':'Teste de Estresse'},
+  ru:{title:'Калькулятор Биоритмов',subtitle:'Узнайте свои физические, эмоциональные и интеллектуальные ритмы',birthLabel:'Дата рождения',calculate:'Рассчитать',compatLabel:'Режим совместимости',partnerLabel:'Дата рождения партнёра',graphTitle:'График Биоритмов',physical:'Физический',emotional:'Эмоциональный',intellectual:'Интеллектуальный',criticalTitle:'⚡ Критические дни',share:'Поделиться',loader:'Загрузка...',ad:'Реклама',today:'Сегодня',statusHigh:'Пик',statusMid:'Средний',statusLow:'Низкий',statusCritical:'Переход',descPhysicalHigh:'День полон энергии!',descPhysicalMid:'Обычное состояние.',descPhysicalLow:'Мало энергии. Отдыхайте.',descEmotionalHigh:'Эмоционально насыщенный день!',descEmotionalMid:'Стабильно.',descEmotionalLow:'Возможны колебания.',descIntellectualHigh:'Острый ум сегодня!',descIntellectualMid:'Обычная концентрация.',descIntellectualLow:'Концентрация может снизиться.',criticalPhysical:'Физический переход',criticalEmotional:'Эмоциональный переход',criticalIntellectual:'Интеллектуальный переход',months:'Янв,Фев,Мар,Апр,Май,Июн,Июл,Авг,Сен,Окт,Ноя,Дек',dateFormat:'{d} {m}',compatTitle:'Совместимость',compatScore:'Оценка','related.title':'Узнать больше','related.stressCheck':'Тест на стресс'},
+  hi:{title:'बायोरिदम कैलकुलेटर',subtitle:'अपनी शारीरिक, भावनात्मक और बौद्धिक लय जानें',birthLabel:'जन्म तिथि',calculate:'गणना करें',compatLabel:'अनुकूलता मोड',partnerLabel:'साथी की जन्म तिथि',graphTitle:'बायोरिदम ग्राफ',physical:'शारीरिक',emotional:'भावनात्मक',intellectual:'बौद्धिक',criticalTitle:'⚡ महत्वपूर्ण दिन',share:'साझा करें',loader:'लोड हो रहा है...',ad:'विज्ञापन',today:'आज',statusHigh:'चरम',statusMid:'मध्यम',statusLow:'निम्न',statusCritical:'संक्रमण',descPhysicalHigh:'ऊर्जा से भरपूर दिन!',descPhysicalMid:'सामान्य स्थिति।',descPhysicalLow:'कम ऊर्जा। आराम करें।',descEmotionalHigh:'भावनात्मक रूप से समृद्ध!',descEmotionalMid:'स्थिर।',descEmotionalLow:'उतार-चढ़ाव संभव।',descIntellectualHigh:'तेज़ दिमाग!',descIntellectualMid:'सामान्य एकाग्रता।',descIntellectualLow:'एकाग्रता कम हो सकती है।',criticalPhysical:'शारीरिक संक्रमण',criticalEmotional:'भावनात्मक संक्रमण',criticalIntellectual:'बौद्धिक संक्रमण',months:'जन,फ़र,मार्च,अप्रै,मई,जून,जुल,अग,सित,अक्टू,नव,दिस',dateFormat:'{d} {m}',compatTitle:'अनुकूलता',compatScore:'अंक','related.title':'और खोजें','related.stressCheck':'स्ट्रेस चेक'},
+  id:{title:'Kalkulator Biorhythm',subtitle:'Temukan ritme fisik, emosional & intelektual Anda',birthLabel:'Tanggal Lahir',calculate:'Hitung',compatLabel:'Mode Kecocokan',partnerLabel:'Tanggal Lahir Pasangan',graphTitle:'Grafik Biorhythm',physical:'Fisik',emotional:'Emosional',intellectual:'Intelektual',criticalTitle:'⚡ Hari Kritis',share:'Bagikan',loader:'Memuat...',ad:'Iklan',today:'Hari ini',statusHigh:'Puncak',statusMid:'Sedang',statusLow:'Rendah',statusCritical:'Transisi',descPhysicalHigh:'Hari penuh energi!',descPhysicalMid:'Kondisi normal.',descPhysicalLow:'Energi rendah. Istirahat.',descEmotionalHigh:'Hari kaya emosi!',descEmotionalMid:'Stabil.',descEmotionalLow:'Fluktuasi mungkin terjadi.',descIntellectualHigh:'Pikiran tajam!',descIntellectualMid:'Konsentrasi normal.',descIntellectualLow:'Konsentrasi mungkin turun.',criticalPhysical:'Transisi fisik',criticalEmotional:'Transisi emosional',criticalIntellectual:'Transisi intelektual',months:'Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des',dateFormat:'{d} {m}',compatTitle:'Kecocokan',compatScore:'Skor','related.title':'Jelajahi Lebih Lanjut','related.stressCheck':'Cek Stres'},
+  tr:{title:'Biyoritm Hesaplayıcı',subtitle:'Fiziksel, duygusal ve entelektüel ritimlerinizi keşfedin',birthLabel:'Doğum Tarihi',calculate:'Hesapla',compatLabel:'Uyumluluk Modu',partnerLabel:'Partnerin Doğum Tarihi',graphTitle:'Biyoritm Grafiği',physical:'Fiziksel',emotional:'Duygusal',intellectual:'Entelektüel',criticalTitle:'⚡ Kritik Günler',share:'Paylaş',loader:'Yükleniyor...',ad:'Reklam',today:'Bugün',statusHigh:'Zirve',statusMid:'Orta',statusLow:'Düşük',statusCritical:'Geçiş',descPhysicalHigh:'Enerji dolu gün!',descPhysicalMid:'Normal durum.',descPhysicalLow:'Düşük enerji. Dinlenin.',descEmotionalHigh:'Duygusal açıdan zengin!',descEmotionalMid:'Stabil.',descEmotionalLow:'Dalgalanmalar olabilir.',descIntellectualHigh:'Keskin zihin!',descIntellectualMid:'Normal konsantrasyon.',descIntellectualLow:'Konsantrasyon düşebilir.',criticalPhysical:'Fiziksel geçiş',criticalEmotional:'Duygusal geçiş',criticalIntellectual:'Entelektüel geçiş',months:'Oca,Şub,Mar,Nis,May,Haz,Tem,Ağu,Eyl,Eki,Kas,Ara',dateFormat:'{d} {m}',compatTitle:'Uyumluluk',compatScore:'Puan','related.title':'Daha Fazlasını Keşfet','related.stressCheck':'Stres Kontrolü'}
 };
 
 // Educational Guide Translations Extension
@@ -824,279 +793,315 @@ const LANG = {
   const guideData = {
   "en": {
     "guide.summaryTitle": "About Biorhythms: Formula, Cycles & Frequently Asked Questions",
-    "guide.mathRule": "Biorhythms calculate periodic sinusoidal waves based on the exact number of elapsed days since birth. The three primary cycles are Physical (23 days), Emotional (28 days), and Intellectual (33 days), modeled by the formula R(t) = sin(2πt / T).",
-    "guide.boundary": "This calculator is an educational self-reflection and wellness tracking tool. It does not provide medical diagnoses or replace clinical chronobiology evaluations.",
+    "guide.mathRule": "The days since your birth are counted and drawn as three waves: physical (23 days), emotional (28 days) and intellectual (33 days), using R(t) = sin(2πt / T).",
+    "guide.boundary": "This is a reflection tool for fun. It gives no medical diagnosis and does not predict how your day will go.",
     "guide.cyclesTitle": "The Three Primary Cycles",
     "guide.physicalCycle": "Physical Cycle (23 Days):",
-    "guide.physicalDesc": "Governs energy levels, physical stamina, coordination, and resistance to fatigue.",
+    "guide.physicalDesc": "In this theory, linked to energy, stamina and coordination.",
     "guide.emotionalCycle": "Emotional Cycle (28 Days):",
-    "guide.emotionalDesc": "Influences mood swings, nervous system sensitivity, creativity, and empathy.",
+    "guide.emotionalDesc": "In this theory, linked to mood, creativity and empathy.",
     "guide.intellectualCycle": "Intellectual Cycle (33 Days):",
-    "guide.intellectualDesc": "Shapes analytical thinking, mental alertness, memory recall, and logical decision-making.",
+    "guide.intellectualDesc": "In this theory, linked to analysis, attention and memory.",
     "guide.faqTitle": "Frequently Asked Questions",
     "guide.faq1Q": "Q: How are biorhythm curves calculated?",
-    "guide.faq1A": "A: Each rhythm starts at birth (day 0) and cycles sinusoidally between +100% (peak vitality) and -100% (restoration phase), crossing zero at half-cycles.",
+    "guide.faq1A": "A: Each rhythm starts on the day you were born (day 0), swings between +100% and -100%, and passes zero halfway through the cycle.",
     "guide.faq2Q": "Q: Is biorhythm theory medical science?",
-    "guide.faq2A": "A: No. While modern medicine studies circadian rhythms (24h internal clocks governed by the SCN), fixed lifetime biorhythms serve as a fun reflective journaling framework.",
+    "guide.faq2A": "A: No. Medicine studies 24-hour circadian rhythms. Fixed lifelong cycles are not proven and are used here only for fun.",
     "guide.faq3Q": "Q: What does a 'critical transition day' mean?",
-    "guide.faq3A": "A: Critical days occur when a curve crosses the baseline (0%). They signify transitional shifts where mindfulness and pacing yourself are encouraged.",
+    "guide.faq3A": "A: The day a curve crosses 0%. The theory calls it a day of change. It does not mean something bad will happen.",
     "guide.faq4Q": "Q: Is my birth date saved or transmitted anywhere?",
-    "guide.faq4A": "A: No. All calculations happen entirely in your local browser sandbox. No personal dates are stored or sent to remote servers.",
+    "guide.faq4A": "A: It is never sent. It stays only in this browser so you do not have to type it again.",
     "guide.reviewDate": "Last updated: December 2026",
-    "guide.reviewTeam": "DopaBrain editorial"
+    "guide.reviewTeam": "DopaBrain editorial",
+    "transitionDesc": "The wave is crossing zero. The theory calls this a day of change.",
+    "dayPrev": "Day before",
+    "dayNext": "Day after"
   },
   "ko": {
-    "guide.summaryTitle": "바이오리듬 과학 가이드: 계산 공식, 3대 주기 및 크로노바이올로지 FAQ",
-    "guide.mathRule": "바이오리듬은 태어난 날로부터 경과된 일수를 기준으로 사인파(Sinusoidal wave) 공식을 통해 계산됩니다: R(t) = sin(2πt / T). 3대 기본 주기는 신체(23일), 감성(28일), 지성(33일)입니다.",
-    "guide.boundary": "본 계산기는 자기 성찰과 웰빙 리듬 관리를 돕는 교육용 도구이며, 임상 의학적 진단이나 의료 행위를 대신하지 않습니다.",
+    "guide.summaryTitle": "바이오리듬이란? 계산식, 주기, 자주 묻는 질문",
+    "guide.mathRule": "태어난 날부터 지난 날수를 세어 신체(23일), 감성(28일), 지성(33일) 세 물결로 그립니다. 계산식은 R(t) = sin(2πt / T)입니다.",
+    "guide.boundary": "재미로 나를 돌아보는 도구입니다. 의학적 진단이 아니며 오늘 일어날 일을 알려 주지도 않습니다.",
     "guide.cyclesTitle": "바이오리듬의 3대 핵심 주기",
     "guide.physicalCycle": "신체 리듬 (23일 주기):",
-    "guide.physicalDesc": "체력, 지구력, 신체적 반응 속도 및 피로 회복력을 조율합니다.",
+    "guide.physicalDesc": "이 이론에서는 기운, 체력, 몸의 균형과 이어 봅니다.",
     "guide.emotionalCycle": "감성 리듬 (28일 주기):",
-    "guide.emotionalDesc": "기분 변화, 감수성, 창의적 영감 및 대인 관계 공감 능력을 반영합니다.",
+    "guide.emotionalDesc": "이 이론에서는 기분, 창의력, 공감과 이어 봅니다.",
     "guide.intellectualCycle": "지성 리듬 (33일 주기):",
-    "guide.intellectualDesc": "집중력, 논리적 판단력, 기억력 및 분석적 문제 해결력을 나타냅니다.",
+    "guide.intellectualDesc": "이 이론에서는 분석력, 주의력, 기억력과 이어 봅니다.",
     "guide.faqTitle": "자주 묻는 질문 (FAQ)",
     "guide.faq1Q": "Q: 바이오리듬 그래프는 어떤 수식으로 계산되나요?",
-    "guide.faq1A": "A: 출생일을 0점으로 두고 각 주기(23일, 28일, 33일)마다 정현파 파동 공식 R(t) = sin(2πt / T)를 적용하여 +100%(최고조)에서 -100%(재충전기) 사이로 진동합니다.",
+    "guide.faq1A": "A: 태어난 날을 0일로 두고 +100%와 -100% 사이를 오르내립니다. 주기의 절반이 되는 날에는 0을 지납니다.",
     "guide.faq2Q": "Q: 바이오리듬은 의학적으로 공인된 과학인가요?",
-    "guide.faq2A": "A: 아닙니다. 현대 생물학은 시교차상핵(SCN)이 통제하는 24시간 일주기 리듬(Circadian Rhythm)을 인정하지만, 고정된 평생 3대 바이오리듬은 흥미롭고 유익한 자기 돌봄 가이드로 활용됩니다.",
+    "guide.faq2A": "A: 아닙니다. 의학에서 연구하는 것은 24시간을 주기로 하는 일주기 리듬입니다. 평생 똑같이 되풀이되는 주기는 증명되지 않았고, 여기서는 재미로만 씁니다.",
     "guide.faq3Q": "Q: '주의가 필요한 위험일(전환기)'이란 무엇인가요?",
-    "guide.faq3A": "A: 사인파 곡선이 중심 기준선(0%)을 위나 아래로 교차 통과하는 날입니다. 리듬의 극성이 바뀌는 시점으로 컨디션을 조절하고 무리하지 않는 것이 권장됩니다.",
+    "guide.faq3A": "A: 곡선이 0%를 지나는 날입니다. 이론에서는 변화가 있는 날이라고 부릅니다. 나쁜 일이 생긴다는 뜻은 아닙니다.",
     "guide.faq4Q": "Q: 입력한 생년월일이 서버에 저장되거나 전송되나요?",
-    "guide.faq4A": "A: 절대 저장되지 않습니다. 모든 계산은 브라우저 내부에서만 즉시 처리되며 어떤 외부 서버로도 전송되지 않습니다.",
+    "guide.faq4A": "A: 어디에도 보내지 않습니다. 다시 입력하지 않도록 이 브라우저에만 남겨 둡니다.",
     "guide.reviewDate": "최근 수정: 2026년 12월",
-    "guide.reviewTeam": "DopaBrain 편집"
+    "guide.reviewTeam": "DopaBrain 편집",
+    "transitionDesc": "물결이 0을 지나는 날입니다. 이론에서는 변화가 있는 날이라고 합니다.",
+    "dayPrev": "전날",
+    "dayNext": "다음 날"
   },
   "ja": {
-    "guide.summaryTitle": "バイオリズム科学ガイド：計算式、3大周期＆FAQ",
-    "guide.mathRule": "バイオリズムは生後経過日数に基づいて正弦波（サイン波）公式 R(t) = sin(2πt / T) で算出されます。3大周期は身体（23日）、感情（28日）、知性（33日）です。",
-    "guide.boundary": "この計算ツールは自己理解とライフスタイル調整のための教育的ウェルネスツールであり、医学的診断に代わるものではありません。",
+    "guide.summaryTitle": "バイオリズムとは：計算式、周期、よくある質問",
+    "guide.mathRule": "生まれた日からの日数を数え、身体（23日）、感情（28日）、知性（33日）の3つの波で表します。計算式は R(t) = sin(2πt / T) です。",
+    "guide.boundary": "楽しみながら自分を振り返るためのツールです。医学的な診断ではなく、今日の出来事を予測するものでもありません。",
     "guide.cyclesTitle": "3大基本周期",
     "guide.physicalCycle": "身体リズム (23日周期):",
-    "guide.physicalDesc": "体力、持久力、運動能力、疲労回復力に影響を与えます。",
+    "guide.physicalDesc": "この理論では、元気、体力、体の動きと結びつけて考えます。",
     "guide.emotionalCycle": "感情リズム (28日周期):",
-    "guide.emotionalDesc": "気分の安定性、感受性、直感力、共感力に影響を与えます。",
+    "guide.emotionalDesc": "この理論では、気分、創造性、共感と結びつけて考えます。",
     "guide.intellectualCycle": "知性リズム (33日周期):",
-    "guide.intellectualDesc": "論理的思考、集中力、記憶力、意思決定能力に影響を与えます。",
+    "guide.intellectualDesc": "この理論では、分析、注意、記憶と結びつけて考えます。",
     "guide.faqTitle": "よくある質問 (FAQ)",
     "guide.faq1Q": "Q: バイオリズムはどのように計算されますか？",
-    "guide.faq1A": "A: 誕生日からの経過日数を基に正弦波公式で算出し、+100%（高調期）から-100%（低調期）の間で周期的に振動します。",
+    "guide.faq1A": "A: 生まれた日を0日目とし、+100%と-100%の間を行き来します。周期の半分で0を通ります。",
     "guide.faq2Q": "Q: バイオリズムは医学的科学ですか？",
-    "guide.faq2A": "A: いいえ。現代の時間生物学では体内時計（概日リズム）が研究されていますが、生涯周期バイオリズムは自己管理と振り返りのためのモデルです。",
+    "guide.faq2A": "A: いいえ。医学が研究しているのは約24時間の概日リズムです。一生変わらない周期は証明されておらず、ここでは楽しみとして使っています。",
     "guide.faq3Q": "Q: 「要注意日（不安定日）」とは何ですか？",
-    "guide.faq3A": "A: 波がゼロ基準線（0%）を横切る日です。プラスからマイナス、またはその逆に移行する転換期で、慎重な行動が推奨されます。",
+    "guide.faq3A": "A: 曲線が0%を通る日です。理論では変化の日と呼びます。悪いことが起きるという意味ではありません。",
     "guide.faq4Q": "Q: 入力した生年月日は保存されますか？",
-    "guide.faq4A": "A: 一切保存されません。すべての計算はブラウザ内でローカルに実行され、外部サーバーに送信されることはありません。",
+    "guide.faq4A": "A: どこにも送信しません。入力し直さなくて済むように、このブラウザにだけ残します。",
     "guide.reviewDate": "最終更新：2026年12月",
-    "guide.reviewTeam": "DopaBrain 編集"
+    "guide.reviewTeam": "DopaBrain 編集",
+    "transitionDesc": "波が0を通る日です。理論では変化の日とされています。",
+    "dayPrev": "前の日",
+    "dayNext": "次の日"
   },
   "zh": {
-    "guide.summaryTitle": "生物节律科学指南：计算公式、三大周期与FAQ",
-    "guide.mathRule": "生物节律基于出生以来的总天数，通过正弦波公式 R(t) = sin(2πt / T) 计算得出。三大基本周期为体力（23天）、情绪（28天）和智力（33天）。",
-    "guide.boundary": "本计算器是一项用于自我观察和健康节奏调节的教育工具，不构成临床医疗诊断。",
+    "guide.summaryTitle": "什么是生物节律：公式、周期与常见问题",
+    "guide.mathRule": "从出生那天起计算天数，画成三条波浪线：身体（23天）、情感（28天）和智力（33天）。公式是 R(t) = sin(2πt / T)。",
+    "guide.boundary": "这是一个用来了解自己、放松一下的小工具，不是医学诊断，也不能预测今天会发生什么。",
     "guide.cyclesTitle": "三大核心周期",
     "guide.physicalCycle": "体力周期 (23天):",
-    "guide.physicalDesc": "调控体能、耐力、身体协调性及抵抗疲劳的能力。",
+    "guide.physicalDesc": "这个理论把它与精力、体力和身体协调联系在一起。",
     "guide.emotionalCycle": "情绪周期 (28天):",
-    "guide.emotionalDesc": "影响情绪波动、直觉创造力、敏感度与人际共情。",
+    "guide.emotionalDesc": "这个理论把它与心情、创造力和同理心联系在一起。",
     "guide.intellectualCycle": "智力周期 (33天):",
-    "guide.intellectualDesc": "体现逻辑判断、分析思考能力、工作记忆及注意力。",
+    "guide.intellectualDesc": "这个理论把它与分析、注意力和记忆力联系在一起。",
     "guide.faqTitle": "常见问题解答 (FAQ)",
     "guide.faq1Q": "Q: 生物节律曲线是如何计算的？",
-    "guide.faq1A": "A: 以出生日为起始点，依据23天、28天、33天周期，通过正弦波在+100%（峰值期）与-100%（低潮期）之间规律振荡。",
+    "guide.faq1A": "A: 以出生当天为第0天，在 +100% 和 -100% 之间起伏，每过半个周期就会经过0。",
     "guide.faq2Q": "Q: 生物节律属于现代临床医学吗？",
-    "guide.faq2A": "A: 否。现代生物钟学专注于视交叉上核控制的24小时昼夜节律，固定终身的正弦波节律则作为身心自省的健康参考。",
+    "guide.faq2A": "A: 不是。医学研究的是约24小时的昼夜节律。一生固定不变的周期没有得到证实，这里只用来娱乐。",
     "guide.faq3Q": "Q: 什么是“临界日（转换期）”？",
-    "guide.faq3A": "A: 指曲线穿过中轴基线（0%）的当天。此时极性正在转换，建议保持从容作息，避免高负荷冲动。",
+    "guide.faq3A": "A: 指曲线经过 0% 的那天。理论把它叫作变化的日子，并不表示会发生坏事。",
     "guide.faq4Q": "Q: 我的出生日期会被记录或上传吗？",
-    "guide.faq4A": "A: 绝不。所有数据均在您的本地浏览器内即时计算，不会传输至任何外部服务器。",
+    "guide.faq4A": "A: 不会上传。日期只留在这个浏览器里，方便您下次不用重新输入。",
     "guide.reviewDate": "最近更新：2026年12月",
-    "guide.reviewTeam": "DopaBrain 编辑"
+    "guide.reviewTeam": "DopaBrain 编辑",
+    "transitionDesc": "今天曲线经过0。理论把它叫作变化的日子。",
+    "dayPrev": "前一天",
+    "dayNext": "后一天"
   },
   "es": {
-    "guide.summaryTitle": "Guía de Biorritmos: Fórmula, Ciclos y Preguntas Frecuentes",
-    "guide.mathRule": "Los biorritmos calculan ondas sinusoidales periódicas según los días transcurridos desde el nacimiento. Los 3 ciclos son Físico (23 días), Emocional (28 días) e Intelectual (33 días), según R(t) = sin(2πt / T).",
-    "guide.boundary": "Esta calculadora es una herramienta de bienestar y autorreflexión. No sustituye diagnósticos médicos ni cronobiológicos.",
+    "guide.summaryTitle": "Qué son los biorritmos: fórmula, ciclos y preguntas frecuentes",
+    "guide.mathRule": "Se cuentan los días desde tu nacimiento y se dibujan tres ondas: física (23 días), emocional (28 días) e intelectual (33 días), con la fórmula R(t) = sin(2πt / T).",
+    "guide.boundary": "Es una herramienta para reflexionar y divertirse. No da un diagnóstico médico ni predice cómo será tu día.",
     "guide.cyclesTitle": "Los Tres Ciclos Principales",
     "guide.physicalCycle": "Ciclo Físico (23 Días):",
-    "guide.physicalDesc": "Rige los niveles de energía, resistencia corporal y recuperación.",
+    "guide.physicalDesc": "En esta teoría se relaciona con la energía, la resistencia y la coordinación.",
     "guide.emotionalCycle": "Ciclo Emocional (28 Días):",
-    "guide.emotionalDesc": "Influye en el estado de ánimo, sensibilidad, creatividad y empatía.",
+    "guide.emotionalDesc": "En esta teoría se relaciona con el ánimo, la creatividad y la empatía.",
     "guide.intellectualCycle": "Ciclo Intelectual (33 Días):",
-    "guide.intellectualDesc": "Modela la concentración analítica, memoria y toma de decisiones.",
+    "guide.intellectualDesc": "En esta teoría se relaciona con el análisis, la atención y la memoria.",
     "guide.faqTitle": "Preguntas Frecuentes (FAQ)",
     "guide.faq1Q": "Q: ¿Cómo se calculan las curvas de biorritmo?",
-    "guide.faq1A": "A: Cada ciclo oscila sinusoidalmente entre +100% (pico positivo) y -100% (fase de recarga), cruzando el eje cero en los puntos medios.",
+    "guide.faq1A": "A: Cada ritmo empieza el día en que naciste (día 0), oscila entre +100% y -100% y pasa por cero a mitad del ciclo.",
     "guide.faq2Q": "Q: ¿Es el biorritmo una ciencia médica clínica?",
-    "guide.faq2A": "A: No. La cronobiología estudia los ritmos circadianos de 24 horas; los biorritmos sinusoidales son un modelo reflexivo de bienestar personal.",
+    "guide.faq2A": "A: No. La medicina estudia los ritmos circadianos de unas 24 horas. Los ciclos fijos de por vida no están demostrados y aquí se usan solo por diversión.",
     "guide.faq3Q": "Q: ¿Qué significa un 'día crítico o de transición'?",
-    "guide.faq3A": "A: Es el día en que la curva cruza la línea base (0%). Representa una transición de polaridad donde conviene moderar el ritmo.",
+    "guide.faq3A": "A: Es el día en que una curva cruza el 0%. La teoría lo llama día de cambio. No significa que vaya a pasar algo malo.",
     "guide.faq4Q": "Q: ¿Se guarda o transmite mi fecha de nacimiento?",
-    "guide.faq4A": "A: Nunca. Todos los cálculos se efectúan 100% de manera local en su navegador.",
+    "guide.faq4A": "A: Nunca se envía. Se queda solo en este navegador para que no tengas que escribirla otra vez.",
     "guide.reviewDate": "Última actualización: diciembre de 2026",
-    "guide.reviewTeam": "Redacción de DopaBrain"
+    "guide.reviewTeam": "Redacción de DopaBrain",
+    "transitionDesc": "La onda cruza el cero. La teoría lo llama día de cambio.",
+    "dayPrev": "Día anterior",
+    "dayNext": "Día siguiente"
   },
   "de": {
-    "guide.summaryTitle": "Biorhythmus-Leitfaden: Formel, Zyklen & FAQ",
-    "guide.mathRule": "Biorhythmen berechnen sinusförmige Schwingungen basierend auf den seit der Geburt verstrichenen Tagen: Körperlich (23 Tage), Emotional (28 Tage) und Intellektuell (33 Tage), Formel R(t) = sin(2πt / T).",
-    "guide.boundary": "Dieser Rechner ist ein Bildungswerkzeug zur Selbstreflexion und ersetzt keine ärztliche oder chronobiologische Diagnose.",
+    "guide.summaryTitle": "Was sind Biorhythmen? Formel, Zyklen und häufige Fragen",
+    "guide.mathRule": "Die Tage seit deiner Geburt werden gezählt und als drei Wellen gezeichnet: körperlich (23 Tage), emotional (28 Tage) und geistig (33 Tage). Die Formel lautet R(t) = sin(2πt / T).",
+    "guide.boundary": "Das ist ein Werkzeug zum Nachdenken und zum Spaß. Es stellt keine medizinische Diagnose und sagt nicht voraus, wie dein Tag wird.",
     "guide.cyclesTitle": "Die Drei Hauptzyklen",
     "guide.physicalCycle": "Körperlicher Zyklus (23 Tage):",
-    "guide.physicalDesc": "Steuert vitale Energie, Ausdauer, Koordination und Regeneration.",
+    "guide.physicalDesc": "In dieser Theorie steht er für Energie, Ausdauer und Koordination.",
     "guide.emotionalCycle": "Emotionaler Zyklus (28 Tage):",
-    "guide.emotionalDesc": "Beeinflusst Stimmungslagen, Feingefühl, Kreativität und Empathie.",
+    "guide.emotionalDesc": "In dieser Theorie steht er für Stimmung, Kreativität und Einfühlung.",
     "guide.intellectualCycle": "Intellektueller Zyklus (33 Tage):",
-    "guide.intellectualDesc": "Bestimmt logische Auffassungsgabe, Konzentration und Urteilsvermögen.",
+    "guide.intellectualDesc": "In dieser Theorie steht er für Analyse, Aufmerksamkeit und Gedächtnis.",
     "guide.faqTitle": "Häufig gestellte Fragen (FAQ)",
     "guide.faq1Q": "Q: Wie werden Biorhythmen berechnet?",
-    "guide.faq1A": "A: Vom Tag der Geburt an oszilliert jeder Zyklus sinusförmig zwischen +100% (Hochphase) und -100% (Regenerationsphase).",
+    "guide.faq1A": "A: Jeder Rhythmus beginnt am Tag deiner Geburt (Tag 0), schwankt zwischen +100 % und -100 % und geht nach der Hälfte des Zyklus durch null.",
     "guide.faq2Q": "Q: Ist die Biorhythmik eine klinische Wissenschaft?",
-    "guide.faq2A": "A: Nein. Die moderne Chronobiologie erforscht 24-Stunden-Zirkadianrhythmen; fixe Biorhythmen dienen als reflexives Wohlfühlmodell.",
+    "guide.faq2A": "A: Nein. Die Medizin untersucht zirkadiane Rhythmen von etwa 24 Stunden. Lebenslang feste Zyklen sind nicht belegt und dienen hier nur dem Spaß.",
     "guide.faq3Q": "Q: Was bedeutet ein 'kritischer Übergangstag'?",
-    "guide.faq3A": "A: Ein Tag, an dem die Sinuskurve die Nullachse kreuzt. Dieser Phasenwechsel empfiehlt Achtsamkeit und Tempomäßigung.",
+    "guide.faq3A": "A: Der Tag, an dem eine Kurve 0 % kreuzt. Die Theorie nennt ihn einen Tag des Wechsels. Er bedeutet nicht, dass etwas Schlimmes passiert.",
     "guide.faq4Q": "Q: Werden meine Geburtsdaten gespeichert?",
-    "guide.faq4A": "A: Niemals. Sämtliche Berechnungen erfolgen rein lokal in Ihrem Browser.",
+    "guide.faq4A": "A: Es wird nie gesendet. Es bleibt nur in diesem Browser, damit du es nicht erneut eingeben musst.",
     "guide.reviewDate": "Zuletzt aktualisiert: Dezember 2026",
-    "guide.reviewTeam": "DopaBrain Redaktion"
+    "guide.reviewTeam": "DopaBrain Redaktion",
+    "transitionDesc": "Die Welle geht durch null. Die Theorie nennt das einen Tag des Wechsels.",
+    "dayPrev": "Tag davor",
+    "dayNext": "Tag danach"
   },
   "fr": {
-    "guide.summaryTitle": "Guide des Biorythmes : Formule, Cycles & FAQ",
-    "guide.mathRule": "Les biorythmes calculent des ondes sinusoïdales à partir du nombre de jours vécus : Physique (23 jours), Emotionnel (28 jours) et Intellectuel (33 jours) avec R(t) = sin(2πt / T).",
-    "guide.boundary": "Cet outil est conçu pour la réflexion personnelle et le bien-être au quotidien. Il ne constitue pas un diagnostic médical.",
+    "guide.summaryTitle": "Les biorythmes : formule, cycles et questions fréquentes",
+    "guide.mathRule": "On compte les jours depuis votre naissance et on trace trois ondes : physique (23 jours), émotionnelle (28 jours) et intellectuelle (33 jours), avec la formule R(t) = sin(2πt / T).",
+    "guide.boundary": "C’est un outil pour réfléchir et s’amuser. Il ne pose aucun diagnostic médical et ne prédit pas votre journée.",
     "guide.cyclesTitle": "Les Trois Cycles Fondamentaux",
     "guide.physicalCycle": "Cycle Physique (23 Jours) :",
-    "guide.physicalDesc": "Régule la vitalité corporelle, l'endurance, la coordination et la récupération.",
+    "guide.physicalDesc": "Dans cette théorie, il est lié à l’énergie, à l’endurance et à la coordination.",
     "guide.emotionalCycle": "Cycle Émotionnel (28 Jours) :",
-    "guide.emotionalDesc": "Influence l'humeur, la réceptivité créative, l'intuition et l'empathie.",
+    "guide.emotionalDesc": "Dans cette théorie, il est lié à l’humeur, à la créativité et à l’empathie.",
     "guide.intellectualCycle": "Cycle Intellectuel (33 Jours) :",
-    "guide.intellectualDesc": "Guide la clarté analytique, l'attention et la prise de décision logique.",
+    "guide.intellectualDesc": "Dans cette théorie, il est lié à l’analyse, à l’attention et à la mémoire.",
     "guide.faqTitle": "Foire Aux Questions (FAQ)",
     "guide.faq1Q": "Q: Comment les biorythmes sont-ils calculés ?",
-    "guide.faq1A": "A: Les jours écoulés depuis la naissance sont appliqués à la fonction sinus périodique, oscillant entre +100% (apogée) et -100% (phase de repos).",
+    "guide.faq1A": "A : Chaque rythme commence le jour de votre naissance (jour 0), oscille entre +100 % et -100 % et passe par zéro à la moitié du cycle.",
     "guide.faq2Q": "Q: Le biorythme est-il une science médicale ?",
-    "guide.faq2A": "A: Non. La chronobiologie médicale étudie les rythmes circadiens de 24 heures; les biorythmes sinusoidaux sont un outil de bien-être introspectif.",
+    "guide.faq2A": "A : Non. La médecine étudie les rythmes circadiens d’environ 24 heures. Des cycles fixes pour la vie ne sont pas prouvés et servent ici seulement à s’amuser.",
     "guide.faq3Q": "Q: Qu'est-ce qu'un 'jour critique de transition' ?",
-    "guide.faq3A": "A: C'est le moment où la courbe coupe l'axe médian zéro. Une phase de transition invitant au calme et à la modération.",
+    "guide.faq3A": "A : C’est le jour où une courbe passe par 0 %. La théorie parle d’un jour de changement. Cela ne veut pas dire qu’un malheur va arriver.",
     "guide.faq4Q": "Q: Mes dates personnelles sont-elles conservées ?",
-    "guide.faq4A": "A: Jamais. Tout est calculé en temps réel dans votre navigateur sans communication serveur.",
+    "guide.faq4A": "A : Elle n’est jamais envoyée. Elle reste dans ce navigateur pour vous éviter de la saisir à nouveau.",
     "guide.reviewDate": "Dernière mise à jour : décembre 2026",
-    "guide.reviewTeam": "Rédaction DopaBrain"
+    "guide.reviewTeam": "Rédaction DopaBrain",
+    "transitionDesc": "L’onde passe par zéro. La théorie parle d’un jour de changement.",
+    "dayPrev": "Jour précédent",
+    "dayNext": "Jour suivant"
   },
   "pt": {
-    "guide.summaryTitle": "Guia de Biorritmos: Fórmula, Ciclos e Perguntas Frequentes",
-    "guide.mathRule": "Biorritmos calculam ondas senoidais baseadas nos dias vividos desde o nascimento: Físico (23 dias), Emocional (28 dias) e Intelectual (33 dias), segundo R(t) = sin(2πt / T).",
-    "guide.boundary": "Esta calculadora é uma ferramenta educativa de bem-estar pessoal e não substitui avaliações médicas especializadas.",
+    "guide.summaryTitle": "O que são biorritmos: fórmula, ciclos e perguntas frequentes",
+    "guide.mathRule": "Contamos os dias desde o seu nascimento e desenhamos três ondas: física (23 dias), emocional (28 dias) e intelectual (33 dias), com a fórmula R(t) = sin(2πt / T).",
+    "guide.boundary": "É uma ferramenta para refletir e se divertir. Não faz diagnóstico médico nem prevê como será o seu dia.",
     "guide.cyclesTitle": "Os Três Ciclos Principais",
     "guide.physicalCycle": "Ciclo Físico (23 Dias):",
-    "guide.physicalDesc": "Comanda a vitalidade corporal, vigor muscular e recuperação.",
+    "guide.physicalDesc": "Nesta teoria, está ligado à energia, à resistência e à coordenação.",
     "guide.emotionalCycle": "Ciclo Emocional (28 Dias):",
-    "guide.emotionalDesc": "Influencia a estabilidade do humor, criatividade e sensibilidade.",
+    "guide.emotionalDesc": "Nesta teoria, está ligado ao humor, à criatividade e à empatia.",
     "guide.intellectualCycle": "Ciclo Intelectual (33 Dias):",
-    "guide.intellectualDesc": "Reflete foco de raciocínio, memória e tomadas de decisão.",
+    "guide.intellectualDesc": "Nesta teoria, está ligado à análise, à atenção e à memória.",
     "guide.faqTitle": "Perguntas Frequentes (FAQ)",
     "guide.faq1Q": "Q: Como os ciclos de biorritmo são calculados?",
-    "guide.faq1A": "A: Cada ritmo oscila entre +100% (fase ápice) e -100% (fase de repouso) por meio de curvas senoidais periódicas.",
+    "guide.faq1A": "A: Cada ritmo começa no dia em que você nasceu (dia 0), oscila entre +100% e -100% e passa por zero na metade do ciclo.",
     "guide.faq2Q": "Q: Biorritmo é ciência médica comprovada?",
-    "guide.faq2A": "A: Não. A cronobiologia estuda ritmos circadianos de 24h; os biorritmos senoidais atuam como modelo lúdico de autorreflexão.",
+    "guide.faq2A": "A: Não. A medicina estuda os ritmos circadianos de cerca de 24 horas. Ciclos fixos por toda a vida não são comprovados e aqui servem só para diversão.",
     "guide.faq3Q": "Q: O que significa 'dia crítico de transição'?",
-    "guide.faq3A": "A: O dia em que a curva cruza a linha de base (0%). Indica mudança de polaridade onde é sensato desacelerar.",
+    "guide.faq3A": "A: É o dia em que uma curva cruza 0%. A teoria chama de dia de mudança. Não significa que algo ruim vai acontecer.",
     "guide.faq4Q": "Q: A minha data de nascimento é armazenada?",
-    "guide.faq4A": "A: De forma alguma. Os cálculos são 100% locais no navegador sem transmissão a servidores externos.",
+    "guide.faq4A": "A: Ela nunca é enviada. Fica só neste navegador para você não precisar digitar de novo.",
     "guide.reviewDate": "Última atualização: dezembro de 2026",
-    "guide.reviewTeam": "Redação do DopaBrain"
+    "guide.reviewTeam": "Redação do DopaBrain",
+    "transitionDesc": "A onda está cruzando o zero. A teoria chama de dia de mudança.",
+    "dayPrev": "Dia anterior",
+    "dayNext": "Dia seguinte"
   },
   "id": {
-    "guide.summaryTitle": "Panduan Sains Biorhythm: Rumus, Siklus & FAQ Kronobiologi",
-    "guide.mathRule": "Biorhythm menghitung gelombang sinusoidal berkala berdasarkan jumlah hari sejak lahir: Fisik (23 hari), Emosional (28 hari), dan Intelektual (33 hari) dengan rumus R(t) = sin(2πt / T).",
-    "guide.boundary": "Kalkulator ini merupakan sarana edukasi untuk refleksi diri dan kebugaran, bukan pengganti diagnosis medis klinis.",
+    "guide.summaryTitle": "Apa itu bioritme: rumus, siklus, dan pertanyaan umum",
+    "guide.mathRule": "Jumlah hari sejak kamu lahir dihitung dan digambar sebagai tiga gelombang: fisik (23 hari), emosional (28 hari), dan intelektual (33 hari), dengan rumus R(t) = sin(2πt / T).",
+    "guide.boundary": "Ini alat untuk merenung dan bersenang-senang. Bukan diagnosis medis dan tidak meramalkan bagaimana harimu nanti.",
     "guide.cyclesTitle": "Tiga Siklus Utama",
     "guide.physicalCycle": "Siklus Fisik (23 Hari):",
-    "guide.physicalDesc": "Mengatur energi fisik, stamina tubuh, koordinasi, dan ketahanan lelah.",
+    "guide.physicalDesc": "Dalam teori ini, dikaitkan dengan energi, stamina, dan koordinasi.",
     "guide.emotionalCycle": "Siklus Emosional (28 Hari):",
-    "guide.emotionalDesc": "Memengaruhi suasana hati, intuisi kreatif, empati, dan stabilitas perasaan.",
+    "guide.emotionalDesc": "Dalam teori ini, dikaitkan dengan suasana hati, kreativitas, dan empati.",
     "guide.intellectualCycle": "Siklus Intelektual (33 Hari):",
-    "guide.intellectualDesc": "Memengaruhi penalaran logis, daya ingat, dan konsentrasi analitis.",
+    "guide.intellectualDesc": "Dalam teori ini, dikaitkan dengan analisis, perhatian, dan ingatan.",
     "guide.faqTitle": "Pertanyaan Umum (FAQ)",
     "guide.faq1Q": "Q: Bagaimana biorhythm dihitung?",
-    "guide.faq1A": "A: Total hari sejak lahir dibagi ke dalam siklus (23, 28, dan 33 hari) dengan rumus sinusoidal R(t) = sin(2πt / T), berosilasi antara +100% dan -100%.",
+    "guide.faq1A": "A: Setiap ritme dimulai pada hari kamu lahir (hari 0), naik turun antara +100% dan -100%, dan melewati nol di tengah siklus.",
     "guide.faq2Q": "Q: Apakah biorhythm adalah ilmu medis klinis?",
-    "guide.faq2A": "A: Tidak. Kronobiologi modern meneliti ritme sirkadian 24 jam, sedangkan biorhythm sinusoidal tetap menjadi model refleksi gaya hidup yang menyenangkan.",
+    "guide.faq2A": "A: Bukan. Ilmu kedokteran mempelajari ritme sirkadian sekitar 24 jam. Siklus tetap seumur hidup belum terbukti dan di sini hanya untuk hiburan.",
     "guide.faq3Q": "Q: Apa yang dimaksud dengan 'hari kritis atau transisi'?",
-    "guide.faq3A": "A: Hari ketika kurva memotong garis tengah (nol). Menandakan pergantian fase di mana disarankan menjaga tempo dan tidak memaksakan diri.",
+    "guide.faq3A": "A: Hari ketika kurva melewati 0%. Teori ini menyebutnya hari perubahan. Bukan berarti akan terjadi hal buruk.",
     "guide.faq4Q": "Q: Apakah tanggal lahir saya disimpan?",
-    "guide.faq4A": "A: Tidak pernah. Semua perhitungan berlangsung secara lokal di peramban tanpa pengiriman data ke server luar.",
+    "guide.faq4A": "A: Tidak pernah dikirim. Tanggal hanya disimpan di browser ini supaya kamu tidak perlu mengetik ulang.",
     "guide.reviewDate": "Terakhir diperbarui: Desember 2026",
-    "guide.reviewTeam": "Redaksi DopaBrain"
+    "guide.reviewTeam": "Redaksi DopaBrain",
+    "transitionDesc": "Gelombang sedang melewati nol. Teori ini menyebutnya hari perubahan.",
+    "dayPrev": "Hari sebelumnya",
+    "dayNext": "Hari berikutnya"
   },
   "tr": {
-    "guide.summaryTitle": "Biyoritm Rehberi: Formül, Döngüler & Kronobiyoloji SSS",
-    "guide.mathRule": "Biyoritm, doğumdan bu yana geçen gün sayısına göre sinüzoidal dalgalar hesaplar: Fiziksel (23 gün), Duygusal (28 gün) ve Entelektüel (33 gün) döngüler R(t) = sin(2πt / T) formülüne dayanır.",
-    "guide.boundary": "Bu hesaplayıcı kişisel farkındalık için bir eğitim ve esenlik aracıdır. Tıbbi tanı veya ameliyat takvimi belirleme amacı taşımaz.",
+    "guide.summaryTitle": "Biyoritim nedir? Formül, döngüler ve sık sorulan sorular",
+    "guide.mathRule": "Doğduğunuz günden bu yana geçen günler sayılır ve üç dalga olarak çizilir: fiziksel (23 gün), duygusal (28 gün) ve zihinsel (33 gün). Formül: R(t) = sin(2πt / T).",
+    "guide.boundary": "Bu, eğlenmek ve kendinizi düşünmek için bir araçtır. Tıbbi tanı koymaz ve gününüzün nasıl geçeceğini öngörmez.",
     "guide.cyclesTitle": "Üç Ana Döngü",
     "guide.physicalCycle": "Fiziksel Döngü (23 Gün):",
-    "guide.physicalDesc": "Fiziksel canlılık, dayanıklılık, koordinasyon ve vücut direncini etkiler.",
+    "guide.physicalDesc": "Bu teoride enerji, dayanıklılık ve koordinasyonla ilişkilendirilir.",
     "guide.emotionalCycle": "Duygusal Döngü (28 Gün):",
-    "guide.emotionalDesc": "Ruh hali kararlılığı, yaratıcı sezgi ve duygusal esnekliği etkiler.",
+    "guide.emotionalDesc": "Bu teoride ruh hâli, yaratıcılık ve empatiyle ilişkilendirilir.",
     "guide.intellectualCycle": "Entelektüel Döngü (33 Gün):",
-    "guide.intellectualDesc": "Mantıksal çıkarım, çalışma belleği ve analitik odaklanmayı etkiler.",
+    "guide.intellectualDesc": "Bu teoride analiz, dikkat ve hafızayla ilişkilendirilir.",
     "guide.faqTitle": "Sıkça Sorulan Sorular (SSS)",
     "guide.faq1Q": "Q: Biyoritm nasıl hesaplanır?",
-    "guide.faq1A": "A: Doğumdan itibaren geçen gün sayısı her döngüye (23, 28, 33 gün) bölünerek R(t) = sin(2πt / T) formülüyle hesaplanır ve +%100 ile -%100 arasında salınır.",
+    "guide.faq1A": "C: Her ritim doğduğunuz gün (0. gün) başlar, +%100 ile -%100 arasında gidip gelir ve döngünün ortasında sıfırdan geçer.",
     "guide.faq2Q": "Q: Biyoritm tıbbi bir bilim midir?",
-    "guide.faq2A": "A: Hayır. Modern kronobiyoloji 24 saatlik sirkadiyen ritimleri inceler; sabit sinüs döngüleri ise eğlenceli bir öz-farkındalık modelidir.",
+    "guide.faq2A": "C: Hayır. Tıp, yaklaşık 24 saatlik sirkadiyen ritimleri inceler. Ömür boyu sabit kalan döngüler kanıtlanmamıştır ve burada yalnızca eğlence için kullanılır.",
     "guide.faq3Q": "Q: 'Kritik geçiş günü' ne anlama gelir?",
-    "guide.faq3A": "A: Sinüs eğrisinin sıfır çizgisini kestiği gündür. Kutup değişimini gösterir ve bu günlerde temkinli davranılması tavsiye edilir.",
+    "guide.faq3A": "C: Eğrinin %0’dan geçtiği gündür. Teori buna değişim günü der. Kötü bir şey olacağı anlamına gelmez.",
     "guide.faq4Q": "Q: Doğum tarihim kaydediliyor mu?",
-    "guide.faq4A": "A: Kesinlikle hayır. Tüm hesaplamalar yerel olarak tarayıcınızda gerçekleşir.",
+    "guide.faq4A": "C: Hiçbir yere gönderilmez. Yeniden yazmanız gerekmesin diye yalnızca bu tarayıcıda kalır.",
     "guide.reviewDate": "Son güncelleme: Aralık 2026",
-    "guide.reviewTeam": "DopaBrain editörlüğü"
+    "guide.reviewTeam": "DopaBrain editörlüğü",
+    "transitionDesc": "Dalga sıfırdan geçiyor. Teori buna değişim günü der.",
+    "dayPrev": "Önceki gün",
+    "dayNext": "Sonraki gün"
   },
   "ru": {
-    "guide.summaryTitle": "Научный гид по биоритмам: формулы, циклы и FAQ по хронобиологии",
-    "guide.mathRule": "Биоритмы рассчитываются как синусоидальные волны от числа прожитых дней: Физический (23 дня), Эмоциональный (28 дней) и Интеллектуальный (33 дня) по формуле R(t) = sin(2πt / T).",
-    "guide.boundary": "Этот калькулятор является образовательным инструментом осознанности и саморегуляции, а не медицинской диагностикой.",
+    "guide.summaryTitle": "Что такое биоритмы: формула, циклы и частые вопросы",
+    "guide.mathRule": "Считаются дни с вашего рождения, и по ним строятся три волны: физическая (23 дня), эмоциональная (28 дней) и интеллектуальная (33 дня). Формула: R(t) = sin(2πt / T).",
+    "guide.boundary": "Это инструмент для размышления и развлечения. Он не ставит диагноз и не предсказывает, как пройдёт ваш день.",
     "guide.cyclesTitle": "Три главных биоритма",
     "guide.physicalCycle": "Физический цикл (23 дня):",
-    "guide.physicalDesc": "Определяет жизненный тонус, силу, координацию и устойчивость к нагрузкам.",
+    "guide.physicalDesc": "В этой теории его связывают с энергией, выносливостью и координацией.",
     "guide.emotionalCycle": "Эмоциональный цикл (28 дней):",
-    "guide.emotionalDesc": "Влияет на настроение, интуицию, творческий порыв и эмпатию.",
+    "guide.emotionalDesc": "В этой теории его связывают с настроением, творчеством и сочувствием.",
     "guide.intellectualCycle": "Интеллектуальный цикл (33 дня):",
-    "guide.intellectualDesc": "Отвечает за логическое мышление, память, аналитику и концентрацию.",
+    "guide.intellectualDesc": "В этой теории его связывают с анализом, вниманием и памятью.",
     "guide.faqTitle": "Часто задаваемые вопросы (FAQ)",
     "guide.faq1Q": "Q: Как строятся графики биоритмов?",
-    "guide.faq1A": "A: От даты рождения каждый цикл периодически колеблется между +100% (пик активности) и -100% (фаза восстановления).",
+    "guide.faq1A": "О: Каждый ритм начинается в день вашего рождения (день 0), колеблется между +100% и -100% и проходит через ноль в середине цикла.",
     "guide.faq2Q": "Q: Являются ли биоритмы клинической наукой?",
-    "guide.faq2A": "A: Нет. Хронобиология изучает 24-часовые циркадные ритмы, а синусоидальные биоритмы служат удобной моделью самонаблюдения.",
+    "guide.faq2A": "О: Нет. Медицина изучает циркадные ритмы длиной около 24 часов. Неизменные на всю жизнь циклы не доказаны, здесь они только для развлечения.",
     "guide.faq3Q": "Q: Что означает 'критический переходный день'?",
-    "guide.faq3A": "A: День, когда кривая пересекает нулевую линию. Это смена полярности, когда рекомендуется внимательность и спокойный темп.",
+    "guide.faq3A": "О: День, когда кривая пересекает 0%. Теория называет его днём перемен. Это не значит, что случится что-то плохое.",
     "guide.faq4Q": "Q: Сохраняется ли моя дата рождения?",
-    "guide.faq4A": "A: Никогда. Все вычисления производятся локально в вашем браузере.",
+    "guide.faq4A": "О: Она никуда не отправляется. Она остаётся только в этом браузере, чтобы вам не вводить её снова.",
     "guide.reviewDate": "Последнее обновление: декабрь 2026",
-    "guide.reviewTeam": "Редакция DopaBrain"
+    "guide.reviewTeam": "Редакция DopaBrain",
+    "transitionDesc": "Волна проходит через ноль. Теория называет это днём перемен.",
+    "dayPrev": "Предыдущий день",
+    "dayNext": "Следующий день"
   },
   "hi": {
-    "guide.summaryTitle": "बायोरिदमिक विज्ञान गाइड: सूत्र, चक्र और क्रोनोबायोलॉजी FAQ",
-    "guide.mathRule": "बायोरिदम जन्म से बीते दिनों की संख्या के आधार पर साइन वेव सूत्र R(t) = sin(2πt / T) से गिने जाते हैं: शारीरिक (23 दिन), भावनात्मक (28 दिन), और बौद्धिक (33 दिन)।",
-    "guide.boundary": "यह कैलकुलेटर आत्म-जागरूकता और स्वास्थ्य संतुलन के लिए एक शैक्षिक उपकरण है, कोई नैदानिक ​​चिकित्सा सलाह नहीं।",
+    "guide.summaryTitle": "बायोरिदम क्या है: सूत्र, चक्र और आम सवाल",
+    "guide.mathRule": "आपके जन्म से अब तक के दिन गिनकर तीन लहरें बनाई जाती हैं: शारीरिक (23 दिन), भावनात्मक (28 दिन) और बौद्धिक (33 दिन)। सूत्र है R(t) = sin(2πt / T)।",
+    "guide.boundary": "यह मनोरंजन और अपने बारे में सोचने का साधन है। यह चिकित्सा निदान नहीं है और नहीं बताता कि आपका दिन कैसा बीतेगा।",
     "guide.cyclesTitle": "तीन प्राथमिक चक्र",
     "guide.physicalCycle": "शारीरिक चक्र (23 दिन):",
-    "guide.physicalDesc": "शारीरिक ऊर्जा, सहनशक्ति, समन्वय और थकान प्रतिरोध को नियंत्रित करता है।",
+    "guide.physicalDesc": "इस सिद्धांत में इसे ऊर्जा, सहनशक्ति और तालमेल से जोड़ा जाता है।",
     "guide.emotionalCycle": "भावनात्मक चक्र (28 दिन):",
-    "guide.emotionalDesc": "मनोदशा, संवेदनशीलता, रचनात्मक अंतर्ज्ञान और सहानुभूति को प्रभावित करता है।",
+    "guide.emotionalDesc": "इस सिद्धांत में इसे मूड, रचनात्मकता और सहानुभूति से जोड़ा जाता है।",
     "guide.intellectualCycle": "बौद्धिक चक्र (33 दिन):",
-    "guide.intellectualDesc": "तार्किक सोच, कामकाजी स्मृति और विश्लेषणात्मक एकाग्रता को आकार देता है।",
+    "guide.intellectualDesc": "इस सिद्धांत में इसे विश्लेषण, ध्यान और याददाश्त से जोड़ा जाता है।",
     "guide.faqTitle": "अक्सर पूछे जाने वाले प्रश्न (FAQ)",
     "guide.faq1Q": "Q: बायोरिदम कैसे परिकलित किए जाते हैं?",
-    "guide.faq1A": "A: जन्म के दिन से शुरू होकर, चक्र साइन फॉर्मूले से +100% (चरम) और -100% (पुनर्प्राप्ति) के बीच दोलन करते हैं।",
+    "guide.faq1A": "A: हर लय आपके जन्म के दिन (दिन 0) से शुरू होती है, +100% और -100% के बीच चलती है और चक्र के बीच में शून्य से गुज़रती है।",
     "guide.faq2Q": "Q: क्या बायोरिदम एक चिकित्सकीय विज्ञान है?",
-    "guide.faq2A": "A: नहीं। आधुनिक चिकित्सा 24 घंटे के सर्केडियन रिदम का अध्ययन करती है, जबकि यह एक मजेदार आत्म-चिंतन ढांचा है।",
+    "guide.faq2A": "A: नहीं। चिकित्सा विज्ञान लगभग 24 घंटे की सर्कैडियन लय का अध्ययन करता है। जीवन भर एक जैसे रहने वाले चक्र सिद्ध नहीं हुए हैं और यहाँ केवल मनोरंजन के लिए हैं।",
     "guide.faq3Q": "Q: 'महत्वपूर्ण संक्रमण दिवस' का क्या अर्थ है?",
-    "guide.faq3A": "A: जिस दिन वक्र शून्य-अक्ष को पार करता है। यह ध्रुवता बदलाव का दिन है जब गति को धीमा रखने की सलाह दी जाती है।",
+    "guide.faq3A": "A: वह दिन जब वक्र 0% को पार करता है। सिद्धांत इसे बदलाव का दिन कहता है। इसका मतलब यह नहीं कि कुछ बुरा होगा।",
     "guide.faq4Q": "Q: क्या मेरी जन्मतिथि कहीं सहेजी जाती है?",
-    "guide.faq4A": "A: कभी नहीं। सभी गणनाएँ आपके ब्राउज़र में पूरी तरह से स्थानीय रूप से होती हैं।",
+    "guide.faq4A": "A: इसे कहीं नहीं भेजा जाता। यह केवल इसी ब्राउज़र में रहती है ताकि आपको दोबारा न लिखना पड़े।",
     "guide.reviewDate": "अंतिम अपडेट: दिसंबर 2026",
-    "guide.reviewTeam": "DopaBrain संपादकीय"
+    "guide.reviewTeam": "DopaBrain संपादकीय",
+    "transitionDesc": "लहर शून्य से गुज़र रही है। सिद्धांत इसे बदलाव का दिन कहता है।",
+    "dayPrev": "पिछला दिन",
+    "dayNext": "अगला दिन"
   }
 };
   const extraData = {
@@ -1294,7 +1299,7 @@ const LANG = {
   for (const [lang, label] of Object.entries(skipToMainData)) {
     if (LANG[lang]) LANG[lang]['accessibility.skipToMain'] = label;
   }
-  const matrixData = {"en":{"guide.matrixTitle":"Cycle Phase Action Matrix","guide.colPhase":"Phase","guide.colPhysical":"Physical (23d)","guide.colEmotional":"Emotional (28d)","guide.colIntellectual":"Intellectual (33d)","guide.phasePeak":"Peak (+50% to +100%)","guide.peakPhys":"Schedule stamina workouts, active errands, and demanding physical tasks.","guide.peakEmot":"Great window for difficult conversations, creative expression, and social connection.","guide.peakIntel":"Tackle deep analytical work, study sessions, and complex decisions.","guide.phaseCrit":"Transition (~0% Critical)","guide.critPhys":"Pace physical exertion, hydrate well, and avoid rushing repetitive tasks.","guide.critEmot":"Pause 90 seconds before reacting; double-check tone in sensitive messages.","guide.critIntel":"Re-read important numbers/contracts and rely on written checklists.","guide.phaseLow":"Recharge (-100% to -50%)","guide.lowPhys":"Prioritize earlier sleep, light stretching, and restorative recovery.","guide.lowEmot":"Protect quiet boundaries, lower social stimulation, and journal gently.","guide.lowIntel":"Clear routine admin, organize notes, and let ideas incubate without pressure.","guide.labsTitle":"Matched Daily Energy & Sleep Labs","guide.lab1Title":"Daily 60-Second Mind Check-In","guide.lab1Desc":"Log real energy, tension & brain fog alongside your cycle chart","guide.lab2Title":"Sleep Cycle & Circadian Reset","guide.lab2Desc":"Align 90-minute sleep windows with your natural energy dips","guide.lab3Title":"Morning Energy Architect","guide.lab3Desc":"Build a 15-minute morning focus ramp for transition days"},"ko":{"guide.matrixTitle":"주기 구간별 실천 매트릭스","guide.colPhase":"구간","guide.colPhysical":"신체 (23일)","guide.colEmotional":"감성 (28일)","guide.colIntellectual":"지성 (33일)","guide.phasePeak":"최고조 (+50% ~ +100%)","guide.peakPhys":"유산소·근력 운동이나 체력이 필요한 일정을 배치하기 좋습니다.","guide.peakEmot":"중요한 대화, 창작 활동, 대인 소통이 자연스럽게 풀리는 시기입니다.","guide.peakIntel":"고난도 분석, 학습, 중요한 의사결정에 집중하기 좋습니다.","guide.phaseCrit":"전환기 (~0% 주의일)","guide.critPhys":"무리한 운동 속도를 늦추고 수분 보충과 충분한 휴식을 챙기세요.","guide.critEmot":"반응하기 전 90초 숨을 고르고 민감한 메시지는 다시 한 번 읽어보세요.","guide.critIntel":"계약·숫자·일정은 체크리스트로 이중 확인하세요.","guide.phaseLow":"재충전기 (-100% ~ -50%)","guide.lowPhys":"취침 시간을 30분 앞당기고 가벼운 스트레칭으로 회복을 우선하세요.","guide.lowEmot":"혼자만의 조용한 경계를 지키고 불필요한 감정 소모를 줄이세요.","guide.lowIntel":"가벼운 루틴 정리, 메모 정돈 등 부담 없는 작업 위주로 진행하세요.","guide.labsTitle":"함께 쓰기 좋은 데일리 에너지·수면 랩","guide.lab1Title":"데일리 60초 마인드 체크인","guide.lab1Desc":"바이오리듬과 함께 오늘의 실제 에너지·긴장·브레인포그 기록하기","guide.lab2Title":"수면 사이클 & 서카디언 리셋","guide.lab2Desc":"90분 수면 주기를 저조·전환기 컨디션에 맞춰 설계하기","guide.lab3Title":"모닝 에너지 아키텍트","guide.lab3Desc":"전환기 날에도 흔들리지 않는 15분 아침 집중 루틴 만들기"},"zh":{"guide.matrixTitle":"三大周期阶段行动矩阵","guide.colPhase":"阶段","guide.colPhysical":"体力 (23天)","guide.colEmotional":"情绪 (28天)","guide.colIntellectual":"智力 (33天)","guide.phasePeak":"高潮期 (+50% ~ +100%)","guide.peakPhys":"适合安排耐力运动、体力任务与户外活动。","guide.peakEmot":"适合深入沟通、创意表达与建立人际连接。","guide.peakIntel":"适合攻克深度分析、专注学习与关键决策。","guide.phaseCrit":"临界转换日 (~0%)","guide.critPhys":"放慢高强度节奏，注意补水，避免仓促操作。","guide.critEmot":"情绪回应前先停顿90秒，发出敏感消息前复核语气。","guide.critIntel":"核对关键数字与条款，借助书面清单防止疏漏。","guide.phaseLow":"休整期 (-100% ~ -50%)","guide.lowPhys":"优先早睡、轻柔拉伸与温和恢复，不过度透支。","guide.lowEmot":"保护安静边界、减少社交过载，可用书写整理情绪。","guide.lowIntel":"处理常规事务、归档笔记，给灵感留出酝酿空间。","guide.labsTitle":"配套每日精力与睡眠实验室","guide.lab1Title":"每日60秒情绪精力打卡","guide.lab1Desc":"结合生物节律曲线，本地记录每日真实精力与脑雾状态","guide.lab2Title":"睡眠周期与昼夜节律重置","guide.lab2Desc":"把90分钟睡眠周期与低谷期恢复日程对齐","guide.lab3Title":"晨间精力启动规划器","guide.lab3Desc":"在节律转换日建立15分钟平稳晨间专注坡道"},"ja":{"guide.matrixTitle":"周期フェーズ別アクション表","guide.colPhase":"フェーズ","guide.colPhysical":"身体 (23日)","guide.colEmotional":"感情 (28日)","guide.colIntellectual":"知性 (33日)","guide.phasePeak":"高調期 (+50%〜+100%)","guide.peakPhys":"持久力を使う運動や体力を要する予定に向いています。","guide.peakEmot":"大切な対話や創作、人とのつながりを深める好機です。","guide.peakIntel":"深い分析作業、学習、重要な意思決定に最適です。","guide.phaseCrit":"転換日 (~0% 要注意)","guide.critPhys":"負荷を落とし、水分補給と丁寧なペース配分を心がけましょう。","guide.critEmot":"反応する前に90秒一呼吸置き、連絡文面を見直しましょう。","guide.critIntel":"数値や契約の確認を二重チェックし、チェックリストを活用しましょう。","guide.phaseLow":"充電期 (-100%〜-50%)","guide.lowPhys":"早めの就寝と軽いストレッチで回復を最優先にしましょう。","guide.lowEmot":"静かな境界線を守り、対人刺激を減らして内省しましょう。","guide.lowIntel":"定型業務やメモ整理を中心にし、無理なくアイデアを温めましょう。","guide.labsTitle":"あわせて使えるエネルギー・睡眠ラボ","guide.lab1Title":"毎日60秒マインドチェックイン","guide.lab1Desc":"リズム表とあわせて日々の体感エネルギーや緊張をローカル記録","guide.lab2Title":"睡眠サイクル＆概日リズムリセット","guide.lab2Desc":"90分睡眠サイクルを低調期の回復スケジュールに合わせる","guide.lab3Title":"モーニング・エネルギー設計","guide.lab3Desc":"転換日でも集中しやすい15分の朝ルーティンを作成"},"es":{"guide.matrixTitle":"Matriz de Acción por Fase del Ciclo","guide.colPhase":"Fase","guide.colPhysical":"Físico (23d)","guide.colEmotional":"Emocional (28d)","guide.colIntellectual":"Intelectual (33d)","guide.phasePeak":"Pico (+50% a +100%)","guide.peakPhys":"Programa entrenamientos exigentes, recados activos y tareas físicas.","guide.peakEmot":"Buen momento para conversaciones clave, arte y conexión social.","guide.peakIntel":"Aborda análisis profundos, estudio y decisiones complejas.","guide.phaseCrit":"Transición (~0% Crítico)","guide.critPhys":"Modera el esfuerzo, hidrátate bien y evita prisas en tareas repetitivas.","guide.critEmot":"Pausa 90 segundos antes de responder; revisa el tono de mensajes sensibles.","guide.critIntel":"Relee cifras o contratos importantes y apóyate en listas escritas.","guide.phaseLow":"Recarga (-100% a -50%)","guide.lowPhys":"Prioriza dormir antes, estiramientos suaves y recuperación física.","guide.lowEmot":"Cuida tus límites tranquilos, reduce estímulos y escribe un diario breve.","guide.lowIntel":"Ordena tareas rutinarias y notas sin exigir máxima velocidad mental.","guide.labsTitle":"Laboratorios de Energía y Sueño Emparejados","guide.lab1Title":"Check-In Mental Diario de 60 Segundos","guide.lab1Desc":"Registra energía real, tensión y niebla mental junto a tu gráfico","guide.lab2Title":"Reset de Ciclo de Sueño y Circadiano","guide.lab2Desc":"Alinea ventanas de sueño de 90 minutos con tus caídas de energía","guide.lab3Title":"Arquitecto de Energía Matinal","guide.lab3Desc":"Crea una rampa de enfoque matutina de 15 minutos en días críticos"},"pt":{"guide.matrixTitle":"Matriz de Ação por Fase do Ciclo","guide.colPhase":"Fase","guide.colPhysical":"Físico (23d)","guide.colEmotional":"Emocional (28d)","guide.colIntellectual":"Intelectual (33d)","guide.phasePeak":"Pico (+50% a +100%)","guide.peakPhys":"Agende treinos de resistência, tarefas ativas e demandas físicas.","guide.peakEmot":"Ótima janela para conversas difíceis, expressão criativa e conexão.","guide.peakIntel":"Encare análises profundas, sessões de estudo e decisões complexas.","guide.phaseCrit":"Transição (~0% Crítico)","guide.critPhys":"Diminua o ritmo físico, hidrate-se bem e evite pressa.","guide.critEmot":"Pause 90 segundos antes de reagir; revise o tom em mensagens sensíveis.","guide.critIntel":"Releia números e contratos importantes usando checklists escritos.","guide.phaseLow":"Recarga (-100% a -50%)","guide.lowPhys":"Priorize dormir mais cedo, alongamento leve e recuperação.","guide.lowEmot":"Proteja limites silenciosos, reduza estímulos sociais e faça journaling.","guide.lowIntel":"Organize tarefas de rotina e anotações sem pressão cognitiva.","guide.labsTitle":"Laboratórios de Energia e Sono Combinados","guide.lab1Title":"Check-In Mental Diário de 60 Segundos","guide.lab1Desc":"Registre energia real, tensão e névoa mental junto ao seu gráfico","guide.lab2Title":"Reset de Ciclo do Sono e Circadiano","guide.lab2Desc":"Alinhe janelas de 90 minutos de sono com suas quedas de energia","guide.lab3Title":"Arquiteto de Energia Matinal","guide.lab3Desc":"Monte uma rampa de foco matinal de 15 minutos para dias críticos"},"de":{"guide.matrixTitle":"Aktions-Matrix nach Zyklusphase","guide.colPhase":"Phase","guide.colPhysical":"Körperlich (23T)","guide.colEmotional":"Emotional (28T)","guide.colIntellectual":"Geistig (33T)","guide.phasePeak":"Hoch (+50 % bis +100 %)","guide.peakPhys":"Plane Ausdauertraining, aktive Erledigungen und körperliche Aufgaben.","guide.peakEmot":"Gute Phase für klärende Gespräche, Kreativität und Begegnungen.","guide.peakIntel":"Ideal für tiefe Analyse, Lernphasen und komplexe Entscheidungen.","guide.phaseCrit":"Übergang (~0 % Kritisch)","guide.critPhys":"Tempo drosseln, ausreichend trinken und Hektik vermeiden.","guide.critEmot":"90 Sekunden pausieren, bevor du reagierst; heikle Nachrichten gegenlesen.","guide.critIntel":"Wichtige Zahlen/Verträge doppelt prüfen und Checklisten nutzen.","guide.phaseLow":"Erholung (-100 % bis -50 %)","guide.lowPhys":"Früher schlafen gehen, leicht dehnen und Regeneration priorisieren.","guide.lowEmot":"Ruhige Grenzen schützen, Reize senken und sanft reflektieren.","guide.lowIntel":"Routineaufgaben abarbeiten, Notizen ordnen und Ideen reifen lassen.","guide.labsTitle":"Passende Tagesenergie- & Schlaf-Labs","guide.lab1Title":"Täglicher 60-Sekunden-Mind-Check","guide.lab1Desc":"Echte Energie, Spannung und Brain Fog neben deiner Kurve notieren","guide.lab2Title":"Schlafzyklus- & Zirkadian-Reset","guide.lab2Desc":"90-Minuten-Schlaffenster auf deine Energie-Tiefs abstimmen","guide.lab3Title":"Morgen-Energie-Architekt","guide.lab3Desc":"15-Minuten-Fokusrampe für sensible Übergangstage aufbauen"},"fr":{"guide.matrixTitle":"Matrice d’Action par Phase du Cycle","guide.colPhase":"Phase","guide.colPhysical":"Physique (23j)","guide.colEmotional":"Émotionnel (28j)","guide.colIntellectual":"Intellectuel (33j)","guide.phasePeak":"Sommet (+50 % à +100 %)","guide.peakPhys":"Planifiez sport d’endurance, sorties actives et tâches exigeantes.","guide.peakEmot":"Fenêtre idéale pour échanges profonds, créativité et lien social.","guide.peakIntel":"Abordez analyses complexes, apprentissage et décisions stratégiques.","guide.phaseCrit":"Transition (~0 % Critique)","guide.critPhys":"Ralentissez l’effort, hydratez-vous bien et évitez la précipitation.","guide.critEmot":"Faites une pause de 90s avant de réagir ; relisez vos messages sensibles.","guide.critIntel":"Relisez chiffres et contrats clés avec une checklist écrite.","guide.phaseLow":"Recharge (-100 % à -50 %)","guide.lowPhys":"Couchez-vous plus tôt, étirez-vous doucement et récupérez.","guide.lowEmot":"Protégez votre calme, réduisez la stimulation sociale et écrivez.","guide.lowIntel":"Triez vos tâches courantes et notes sans pression mentale.","guide.labsTitle":"Labos Énergie & Sommeil Associés","guide.lab1Title":"Bilan Mental Quotidien 60 Secondes","guide.lab1Desc":"Notez énergie réelle, tension et brouillard mental avec votre courbe","guide.lab2Title":"Reset Cycle du Sommeil & Circadien","guide.lab2Desc":"Alignez des fenêtres de 90 min sur vos baisses naturelles d’énergie","guide.lab3Title":"Architecte d’Énergie Matinale","guide.lab3Desc":"Créez une rampe de concentration de 15 min les jours critiques"},"id":{"guide.matrixTitle":"Matriks Aksi Fase Siklus","guide.colPhase":"Fase","guide.colPhysical":"Fisik (23h)","guide.colEmotional":"Emosional (28h)","guide.colIntellectual":"Intelektual (33h)","guide.phasePeak":"Puncak (+50% s/d +100%)","guide.peakPhys":"Jadwalkan olahraga stamina dan aktivitas fisik yang menuntut.","guide.peakEmot":"Momen tepat untuk obrolan penting, kreativitas, dan koneksi sosial.","guide.peakIntel":"Kerjakan analisis mendalam, belajar, dan keputusan kompleks.","guide.phaseCrit":"Transisi (~0% Kritis)","guide.critPhys":"Atur tempo aktivitas fisik, cukup minum, hindari terburu-buru.","guide.critEmot":"Jeda 90 detik sebelum bereaksi; periksa nada pesan sensitif.","guide.critIntel":"Baca ulang angka atau kontrak penting dengan daftar periksa.","guide.phaseLow":"Pemulihan (-100% s/d -50%)","guide.lowPhys":"Tidur lebih awal, peregangan ringan, dan utamakan pemulihan.","guide.lowEmot":"Jaga batas tenang, kurangi stimulasi sosial, dan tulis jurnal.","guide.lowIntel":"Rapikan tugas rutin dan catatan tanpa memaksakan ide berat.","guide.labsTitle":"Lab Energi & Tidur Harian Terkait","guide.lab1Title":"Check-In Pikiran Harian 60 Detik","guide.lab1Desc":"Catat energi nyata, ketegangan & kabut otak bersama grafik siklus","guide.lab2Title":"Reset Siklus Tidur & Sirkadian","guide.lab2Desc":"Selaraskan jendela tidur 90 menit dengan penurunan energi alami","guide.lab3Title":"Arsitek Energi Pagi","guide.lab3Desc":"Bangun jalur fokus pagi 15 menit untuk hari transisi"},"tr":{"guide.matrixTitle":"Döngü Fazı Eylem Matrisi","guide.colPhase":"Faz","guide.colPhysical":"Fiziksel (23g)","guide.colEmotional":"Duygusal (28g)","guide.colIntellectual":"Entelektüel (33g)","guide.phasePeak":"Zirve (+%50 ile +%100)","guide.peakPhys":"Dayanıklılık antrenmanı ve aktif fiziksel işleri planlayın.","guide.peakEmot":"Zor konuşmalar, yaratıcılık ve sosyal bağlar için verimli zaman.","guide.peakIntel":"Derin analiz, çalışma oturumları ve karmaşık kararlar için ideal.","guide.phaseCrit":"Geçiş (~%0 Kritik)","guide.critPhys":"Tempoyu düşürün, iyi su için ve acele etmekten kaçının.","guide.critEmot":"Tepki vermeden 90 saniye bekleyin; hassas mesajların tonunu kontrol edin.","guide.critIntel":"Önemli sayıları ve sözleşmeleri yazılı kontrol listesiyle yeniden okuyun.","guide.phaseLow":"Şarj (-%100 ile -%50)","guide.lowPhys":"Erken uyku, hafif esneme ve dinlenmeye öncelik verin.","guide.lowEmot":"Sakin sınırlarınızı koruyun, sosyal uyaranı azaltın ve günlük tutun.","guide.lowIntel":"Rutin işleri ve notları baskı olmadan düzenleyin.","guide.labsTitle":"Eşleşen Günlük Enerji ve Uyku Araçları","guide.lab1Title":"Günlük 60 Saniyelik Zihin Kontrolü","guide.lab1Desc":"Gerçek enerji, gerginlik ve zihin sisini grafikle birlikte kaydedin","guide.lab2Title":"Uyku Döngüsü ve Sirkadiyen Sıfırlama","guide.lab2Desc":"90 dakikalık uyku pencerelerini doğal düşüşlere göre hizalayın","guide.lab3Title":"Sabah Enerjisi Mimarı","guide.lab3Desc":"Geçiş günleri için 15 dakikalık sabah odaklanma rutini kurun"},"hi":{"guide.matrixTitle":"चक्र चरण कार्य मैट्रिक्स","guide.colPhase":"चरण","guide.colPhysical":"शारीरिक (23 दिन)","guide.colEmotional":"भावनात्मक (28 दिन)","guide.colIntellectual":"बौद्धिक (33 दिन)","guide.phasePeak":"चरम (+50% से +100%)","guide.peakPhys":"सहनशक्ति व्यायाम और सक्रिय शारीरिक कार्य निर्धारित करें।","guide.peakEmot":"कठिन बातचीत, रचनात्मक अभिव्यक्ति और सामाजिक जुड़ाव के लिए उत्तम समय।","guide.peakIntel":"गहन विश्लेषण, अध्ययन और जटिल निर्णय लेने का सही समय।","guide.phaseCrit":"संक्रमण (~0% महत्वपूर्ण)","guide.critPhys":"गति धीमी रखें, पानी पिएँ और जल्दबाज़ी से बचें।","guide.critEmot":"प्रतिक्रिया से पहले 90 सेकंड रुकें; संवेदनशील संदेश दोबारा जाँचें।","guide.critIntel":"मुख्य आँकड़े और समझौते लिखित चेकलिस्ट से दोबारा पढ़ें।","guide.phaseLow":"पुनर्प्राप्ति (-100% से -50%)","guide.lowPhys":"जल्दी नींद, हल्की स्ट्रेचिंग और आराम को प्राथमिकता दें।","guide.lowEmot":"शांत सीमाएँ बनाए रखें, सामाजिक शोर घटाएँ और जर्नल लिखें।","guide.lowIntel":"नियमित कार्य और नोट्स व्यवस्थित करें, मानसिक दबाव न डालें।","guide.labsTitle":"मिलते-जुलते दैनिक ऊर्जा और नींद लैब","guide.lab1Title":"दैनिक 60-सेकंड माइंड चेक-इन","guide.lab1Desc":"अपने चार्ट के साथ वास्तविक ऊर्जा, तनाव और ब्रेन फॉग दर्ज करें","guide.lab2Title":"स्लीप साइकल और सर्कैडियन रीसेट","guide.lab2Desc":"90-मिनट के नींद चक्र को ऊर्जा गिरावट के साथ संरेखित करें","guide.lab3Title":"मॉर्निंग एनर्जी आर्किटेक्ट","guide.lab3Desc":"संक्रमण दिनों के लिए 15-मिनट का सुबह का फोकस रूटीन बनाएँ"},"ru":{"guide.matrixTitle":"Матрица действий по фазам цикла","guide.colPhase":"Фаза","guide.colPhysical":"Физический (23д)","guide.colEmotional":"Эмоциональный (28д)","guide.colIntellectual":"Интеллектуальный (33д)","guide.phasePeak":"Пик (+50% до +100%)","guide.peakPhys":"Планируйте тренировки на выносливость и активные дела.","guide.peakEmot":"Удачное окно для важных разговоров, творчества и общения.","guide.peakIntel":"Беритесь за глубокий анализ, учёбу и сложные решения.","guide.phaseCrit":"Переход (~0% критический)","guide.critPhys":"Сбавьте темп нагрузок, пейте воду и не спешите в рутине.","guide.critEmot":"Пауза 90 секунд перед реакцией; перечитывайте тон важных писем.","guide.critIntel":"Перепроверяйте цифры и договоры по письменному чек-листу.","guide.phaseLow":"Восстановление (-100% до -50%)","guide.lowPhys":"Ложитесь спать раньше, делайте мягкую растяжку и отдыхайте.","guide.lowEmot":"Берегите личные границы, снизьте шум и ведите короткий дневник.","guide.lowIntel":"Разбирайте рутину и заметки без давления на концентрацию.","guide.labsTitle":"Подходящие лаборатории энергии и сна","guide.lab1Title":"Ежедневный 60-секундный чек-ин","guide.lab1Desc":"Отмечайте реальную энергию, напряжение и туман в голове","guide.lab2Title":"Сброс циклов сна и биоритмов","guide.lab2Desc":"Согласуйте 90-минутные циклы сна с естественными спадами","guide.lab3Title":"Архитектор утренней энергии","guide.lab3Desc":"Создайте 15-минутный утренний старт фокуса для переходных дней"}};
+  const matrixData = {"en":{"guide.labsTitle":"Matched Daily Energy & Sleep Labs","guide.lab1Title":"Daily 60-Second Mind Check-In","guide.lab1Desc":"Log real energy, tension & brain fog alongside your cycle chart"},"ko":{"guide.labsTitle":"함께 쓰기 좋은 데일리 에너지·수면 랩","guide.lab1Title":"데일리 60초 마인드 체크인","guide.lab1Desc":"바이오리듬과 함께 오늘의 실제 에너지·긴장·브레인포그 기록하기"},"zh":{"guide.labsTitle":"配套每日精力与睡眠实验室","guide.lab1Title":"每日60秒情绪精力打卡","guide.lab1Desc":"结合生物节律曲线，本地记录每日真实精力与脑雾状态"},"ja":{"guide.labsTitle":"あわせて使えるエネルギー・睡眠ラボ","guide.lab1Title":"毎日60秒マインドチェックイン","guide.lab1Desc":"リズム表とあわせて日々の体感エネルギーや緊張をローカル記録"},"es":{"guide.labsTitle":"Laboratorios de Energía y Sueño Emparejados","guide.lab1Title":"Check-In Mental Diario de 60 Segundos","guide.lab1Desc":"Registra energía real, tensión y niebla mental junto a tu gráfico"},"pt":{"guide.labsTitle":"Laboratórios de Energia e Sono Combinados","guide.lab1Title":"Check-In Mental Diário de 60 Segundos","guide.lab1Desc":"Registre energia real, tensão e névoa mental junto ao seu gráfico"},"de":{"guide.labsTitle":"Passende Tagesenergie- & Schlaf-Labs","guide.lab1Title":"Täglicher 60-Sekunden-Mind-Check","guide.lab1Desc":"Echte Energie, Spannung und Brain Fog neben deiner Kurve notieren"},"fr":{"guide.labsTitle":"Labos Énergie & Sommeil Associés","guide.lab1Title":"Bilan Mental Quotidien 60 Secondes","guide.lab1Desc":"Notez énergie réelle, tension et brouillard mental avec votre courbe"},"id":{"guide.labsTitle":"Lab Energi & Tidur Harian Terkait","guide.lab1Title":"Check-In Pikiran Harian 60 Detik","guide.lab1Desc":"Catat energi nyata, ketegangan & kabut otak bersama grafik siklus"},"tr":{"guide.labsTitle":"Eşleşen Günlük Enerji ve Uyku Araçları","guide.lab1Title":"Günlük 60 Saniyelik Zihin Kontrolü","guide.lab1Desc":"Gerçek enerji, gerginlik ve zihin sisini grafikle birlikte kaydedin"},"hi":{"guide.labsTitle":"मिलते-जुलते दैनिक ऊर्जा और नींद लैब","guide.lab1Title":"दैनिक 60-सेकंड माइंड चेक-इन","guide.lab1Desc":"अपने चार्ट के साथ वास्तविक ऊर्जा, तनाव और ब्रेन फॉग दर्ज करें"},"ru":{"guide.labsTitle":"Подходящие лаборатории энергии и сна","guide.lab1Title":"Ежедневный 60-секундный чек-ин","guide.lab1Desc":"Отмечайте реальную энергию, напряжение и туман в голове"}};
   // Same text as nextStep in js/locales; this page reads LANG, not the locale files.
   const nextStepData = {"ko":{"nextStep.label":"추천 다음 단계","nextStep.title":"스트레스 레벨 테스트 & 7일 플랜","nextStep.desc":"5가지 영역의 스트레스 균형을 점검하고 맞춤형 7일 회복 플랜을 받아보세요.","nextStep.cta":"스트레스 테스트 →"},"en":{"nextStep.label":"Recommended Next Step","nextStep.title":"Stress Level Check & 7-Day Plan","nextStep.desc":"Check your current stress balance across 5 areas and build a private 7-day reset plan.","nextStep.cta":"Take Stress Check →"},"zh":{"nextStep.label":"推荐下一步","nextStep.title":"压力水平自测与7天重置方案","nextStep.desc":"从5个维度评估当前压力负荷，免费生成专属7天恢复计划。","nextStep.cta":"开始压力测试 →"},"hi":{"nextStep.label":"अनुशंसित अगला कदम","nextStep.title":"तनाव परीक्षण और 7-दिन की योजना","nextStep.desc":"5 क्षेत्रों में अपना तनाव संतुलन जाँचें और मुफ़्त 7-दिन की रीसेट योजना बनाएँ।","nextStep.cta":"तनाव टेस्ट शुरू करें →"},"ru":{"nextStep.label":"Рекомендуемый следующий шаг","nextStep.title":"Тест стресса и план на 7 дней","nextStep.desc":"Проверьте баланс стресса по 5 сферам и получите 7-дневный план восстановления.","nextStep.cta":"Пройти тест стресса →"},"ja":{"nextStep.label":"おすすめの次のステップ","nextStep.title":"ストレスレベル診断＆7日間プラン","nextStep.desc":"5つの領域で現在のストレス状態をチェックし、7日間の回復プランを作りましょう。","nextStep.cta":"ストレス診断へ →"},"es":{"nextStep.label":"Siguiente paso recomendado","nextStep.title":"Test de Estrés y Plan de 7 Días","nextStep.desc":"Evalúa tu equilibrio de estrés en 5 áreas y recibe un plan gratuito de 7 días.","nextStep.cta":"Hacer Test de Estrés →"},"pt":{"nextStep.label":"Próximo passo recomendado","nextStep.title":"Teste de Estresse e Plano 7 Dias","nextStep.desc":"Avalie seu equilíbrio de estresse em 5 áreas e monte um plano gratuito de 7 dias.","nextStep.cta":"Fazer Teste de Estresse →"},"id":{"nextStep.label":"Langkah Berikutnya","nextStep.title":"Tes Tingkat Stres & Rencana 7 Hari","nextStep.desc":"Cek keseimbangan stresmu di 5 area dan buat rencana pemulihan 7 hari gratis.","nextStep.cta":"Mulai Tes Stres →"},"tr":{"nextStep.label":"Önerilen Sonraki Adım","nextStep.title":"Stres Testi ve 7 Günlük Plan","nextStep.desc":"5 alanda stres dengeni ölç ve 7 günlük kişisel sıfırlama planını oluştur.","nextStep.cta":"Stres Testini Başlat →"},"de":{"nextStep.label":"Empfohlener nächster Schritt","nextStep.title":"Stresslevel-Check & 7-Tage-Plan","nextStep.desc":"Prüfe deine Stressbalance in 5 Bereichen und erstelle deinen privaten 7-Tage-Plan.","nextStep.cta":"Stresstest starten →"},"fr":{"nextStep.label":"Prochaine étape recommandée","nextStep.title":"Test de Stress & Plan 7 Jours","nextStep.desc":"Évaluez votre équilibre de stress sur 5 axes et recevez un plan sur 7 jours.","nextStep.cta":"Tester mon stress →"}};
   for (const [lang, dict] of Object.entries(nextStepData)) {
@@ -1319,7 +1324,7 @@ if(!LANG[currentLang]) currentLang = 'en';
 function t(key){ return (LANG[currentLang]||LANG.en)[key] || (LANG.en)[key] || key; }
 
 // 정적 제목·설명은 영어다. 다른 언어에서는 그 언어의 문구로 바꾼다.
-const koHead = { title: '바이오리듬 계산기 무료 - 오늘의 신체·감성·지성 리듬 | DopaBrain', description: '생년월일을 넣으면 오늘의 신체(23일), 감성(28일), 지성(33일) 바이오리듬을 그래프로 보여 주는 무료 계산기입니다. 입력한 날짜는 저장하지 않습니다.' };
+const koHead = { title: '바이오리듬 계산기 무료 - 오늘의 신체·감성·지성 리듬 | DopaBrain', description: '생년월일을 넣으면 오늘의 신체(23일), 감성(28일), 지성(33일) 바이오리듬을 그래프로 보여 주는 무료 계산기입니다. 입력한 날짜는 어디에도 보내지 않습니다.' };
 const staticHead = { title: document.title, description: document.querySelector('meta[name="description"]').content };
 function updateUI(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -1354,6 +1359,7 @@ window.i18n = {
       drawGraph(1);
       renderReading(selectedDay);
       renderCritical();
+      renderCompat();
       if (typeof renderCuratedResources === 'function') renderCuratedResources();
     }
     return true;
@@ -1471,8 +1477,9 @@ function drawGraph(progress){
   }
 
   // Y-axis labels
-  ctx.fillStyle = 'rgba(150,148,170,0.4)';
-  ctx.font = '10px Outfit';
+  const axisColor = getComputedStyle(canvas).color;
+  ctx.fillStyle = axisColor;
+  ctx.font = '11px Outfit';
   ctx.textAlign = 'right';
   ctx.fillText('+100', pad.left-6, pad.top+4);
   ctx.fillText('0', pad.left-6, pad.top+gh/2+4);
@@ -1493,16 +1500,16 @@ function drawGraph(progress){
   ctx.setLineDash([]);
 
   // Today label
-  ctx.fillStyle = 'rgba(162,155,254,0.5)';
-  ctx.font = '10px Outfit';
+  ctx.fillStyle = axisColor;
+  ctx.font = '11px Outfit';
   ctx.textAlign = 'center';
   ctx.fillText(t('today'), cx, pad.top+gh+16);
 
   // X-axis date labels
-  ctx.fillStyle = 'rgba(150,148,170,0.35)';
-  ctx.font = '9px Outfit';
+  ctx.fillStyle = axisColor;
+  ctx.font = '11px Outfit';
   const totalDays = 31;
-  for(let i=0;i<totalDays;i+=5){
+  for(const i of (w < 480 ? [0,8,22,30] : [0,5,10,20,25,30])){
     const x = pad.left + (i/(totalDays-1))*gw;
     const date = new Date(graphData.today);
     date.setDate(date.getDate() + i - 15);
@@ -1601,13 +1608,14 @@ function animateGraph(){
 }
 
 /* ─── Calculate ─── */
+let countedInput = '';
 function calculate(){
   const birthInput = document.getElementById('birthDate').value;
-  if(!birthInput) return;
+  if(!birthInput || Number(birthInput.slice(0,4)) < 1900) return;
 
   const today = new Date();
   today.setHours(0,0,0,0);
-  const birth = new Date(birthInput);
+  const birth = new Date(birthInput + 'T00:00:00');
 
   const totalDays = 31;
   const values = CYCLES.map(c=>{
@@ -1625,7 +1633,8 @@ function calculate(){
   // Partner
   const partnerInput = document.getElementById('partnerDate').value;
   if(document.getElementById('compatToggle').classList.contains('on') && partnerInput){
-    const pBirth = new Date(partnerInput);
+    const pBirth = new Date(partnerInput + 'T00:00:00');
+    graphData.partnerBirth = pBirth;
     graphData.partnerValues = CYCLES.map(c=>{
       const arr = [];
       for(let i=-15;i<=15;i++){
@@ -1647,7 +1656,12 @@ function calculate(){
   const resultType = hasCriticalToday ? 'critical_transition' : (peakCount >= 2 ? 'peak_sync' : 'steady_cycle');
   graphData.resultType = resultType;
 
-  if(typeof gtag==='function'){
+  // One count per date entered: picking a date and pressing the button both run this, and a saved date reopens by itself.
+  const input = birthInput + (graphData.partnerBirth ? '+' + partnerInput : '');
+  const counted = countedInput === input || calculate.restoring;
+  countedInput = input;
+  if(!counted && typeof gtag==='function'){
+    if(graphData.partnerBirth) gtag('event','biorhythm_compat');
     gtag('event','test_start',{event_category:'biorhythm',app_name:'biorhythm'});
     gtag('event','calculate_biorhythm');
     gtag('event','test_complete',{event_category:'biorhythm',app_name:'biorhythm',result_type:resultType});
@@ -1663,8 +1677,22 @@ function calculate(){
 
   resizeCanvas();
   animateGraph();
+  renderCompat();
   renderReading(0);
   renderCritical();
+}
+
+/* ─── Compatibility ─── */
+// How close two waves stay to each other never changes: it depends only on the days between the two births.
+function renderCompat(){
+  const box = document.getElementById('compatResult');
+  box.hidden = !graphData.partnerBirth;
+  if(box.hidden) return;
+  const gap = daysBetween(graphData.birth, graphData.partnerBirth);
+  const scores = CYCLES.map(c => Math.round(Math.abs(Math.cos(Math.PI*gap/c.length))*100));
+  const total = Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+  box.innerHTML = `<h2>${t('compatTitle')}</h2><p class="compat-total">${t('compatScore')} <strong>${total}%</strong></p><ul>${
+    CYCLES.map((c,i)=>`<li>${c.icon} ${t(c.name)} <strong>${scores[i]}%</strong></li>`).join('')}</ul>`;
 }
 
 /* ─── Reading Cards ─── */
@@ -1684,6 +1712,10 @@ function renderReading(dayOffset){
   dateEl.innerHTML = dayOffset===0
     ? `<strong>${fmtDate(date)}</strong> — ${t('today')}`
     : `<strong>${fmtDate(date)}</strong>`;
+
+  document.getElementById('dayPrev').disabled = dayOffset <= -15;
+  document.getElementById('dayNext').disabled = dayOffset >= 15;
+  document.getElementById('dayToday').disabled = dayOffset === 0;
 
   const grid = document.getElementById('readingGrid');
   grid.innerHTML = '';
@@ -1707,7 +1739,7 @@ function renderReading(dayOffset){
         <div class="card-bar-center"></div>
         <div class="card-bar-fill" style="width:${pct}%;background:${cycle.color};box-shadow:0 0 8px ${cycle.glow}"></div>
       </div>
-      <div class="card-desc">${t(descKey)}</div>
+      <div class="card-desc">${t(status === 'critical' ? 'transitionDesc' : descKey)}</div>
       <span class="card-status ${status}">${t(statusKey)}</span>
     `;
     grid.appendChild(card);
@@ -1739,22 +1771,33 @@ function renderCritical(){
   }
 
   criticals.forEach(c=>{
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'critical-item';
-    item.style.cursor = 'pointer';
     item.innerHTML = `
       <div class="critical-dot" style="background:${c.cycle.color};box-shadow:0 0 6px ${c.cycle.glow}"></div>
       <div class="critical-date">${fmtDate(c.date)}</div>
       <div class="critical-type">${t('critical'+c.cycle.name.charAt(0).toUpperCase()+c.cycle.name.slice(1))}</div>
     `;
     item.addEventListener('click',()=>{
-      selectedDay = c.dayOffset;
-      drawGraph(1);
-      renderReading(c.dayOffset);
+      showDay(c.dayOffset,'critical_list');
+      document.getElementById('readingDate').scrollIntoView({block:'center'});
     });
     list.appendChild(item);
   });
 }
+
+/* ─── Day buttons ─── */
+function showDay(offset, surface){
+  selectedDay = Math.max(-15, Math.min(15, offset));
+  drawGraph(1);
+  renderReading(selectedDay);
+  if(!graphData.browsed && typeof gtag==='function') gtag('event','biorhythm_day_browse',{surface});
+  graphData.browsed = true;
+}
+[['dayPrev',()=>selectedDay-1],['dayToday',()=>0],['dayNext',()=>selectedDay+1]].forEach(([id,next])=>{
+  document.getElementById(id).addEventListener('click',()=>{ if(graphData) showDay(next(),'buttons'); });
+});
 
 /* ─── Canvas Interaction ─── */
 canvas.addEventListener('click', function(e){
@@ -1767,9 +1810,7 @@ canvas.addEventListener('click', function(e){
   const ratio = (x-pad.left)/gw;
   const dayIndex = Math.round(ratio*30);
   if(dayIndex<0||dayIndex>30) return;
-  selectedDay = dayIndex - 15;
-  drawGraph(1);
-  renderReading(selectedDay);
+  showDay(dayIndex - 15,'graph');
 });
 
 canvas.addEventListener('mousemove', function(e){
@@ -2022,23 +2063,6 @@ document.getElementById('btnShare').addEventListener('click', () => {
 
 document.getElementById('saveCardBtn')?.addEventListener('click', saveStoryCard);
 
-document.getElementById('shareTwitterBtn')?.addEventListener('click', () => {
-  const shareUrl = getShareUrl();
-  const text = t('title') + ' - ' + shareUrl;
-  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
-  if (typeof gtag === 'function') gtag('event', 'share', { method: 'twitter', content_type: 'biorhythm_card' });
-});
-
-document.getElementById('shareUrlBtn')?.addEventListener('click', () => {
-  const shareUrl = getShareUrl();
-  navigator.clipboard.writeText(shareUrl).then(() => {
-    showBioToast(t('share.copied'));
-  }).catch(() => {
-    showBioToast(t('share.copied'));
-  });
-  if (typeof gtag === 'function') gtag('event', 'share', { method: 'url_copy', content_type: 'biorhythm_card' });
-});
-
 /* ─── Events ─── */
 document.getElementById('btnCalc').addEventListener('click', calculate);
 
@@ -2046,9 +2070,18 @@ document.getElementById('birthDate').addEventListener('change', function(){
   if(this.value) calculate();
 });
 
+function setCompat(on){
+  const toggle = document.getElementById('compatToggle');
+  toggle.classList.toggle('on', on);
+  toggle.setAttribute('aria-expanded', String(on));
+  document.getElementById('compatSection').classList.toggle('show', on);
+}
 document.getElementById('compatToggle').addEventListener('click', function(){
-  this.classList.toggle('on');
-  document.getElementById('compatSection').classList.toggle('show', this.classList.contains('on'));
+  setCompat(!this.classList.contains('on'));
+  if(graphData && document.getElementById('partnerDate').value) calculate();
+});
+document.getElementById('partnerDate').addEventListener('change', function(){
+  if(graphData) calculate();
 });
 
 document.getElementById('langToggle').addEventListener('click',()=>{
@@ -2072,6 +2105,7 @@ document.querySelectorAll('.lang-option').forEach(btn=>{
       drawGraph(1);
       renderReading(selectedDay);
       renderCritical();
+      renderCompat();
       renderCuratedResources();
     }
   });
@@ -2146,8 +2180,10 @@ function init(){
   if(saved){
     document.getElementById('birthDate').value = saved;
     const savedPartner = localStorage.getItem('bio-partner');
-    if(savedPartner) document.getElementById('partnerDate').value = savedPartner;
+    if(savedPartner){ document.getElementById('partnerDate').value = savedPartner; setCompat(true); }
+    calculate.restoring = true;
     calculate();
+    calculate.restoring = false;
   } else {
     // First visit: show input prompt instead of auto-calculating
     document.getElementById('birthDate').placeholder = '';
