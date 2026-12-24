@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biorhythm-v20-save-share';
+const CACHE_NAME = 'biorhythm-v21-share-card';
 const ASSETS = [
   './',
   './index.html',
