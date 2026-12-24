@@ -738,6 +738,7 @@ body{
     <a href="/future-self/" data-base-href="/future-self/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;touch-action:manipulation;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🔮</span><span style="font-size:12px;font-weight:600;color:#a0a0b8;" data-i18n="related.FutureSelfName">10 Years From Now</span></a>
   </div>
 </div>
+<script src="/portal/js/save-share.js?v=2" defer></script>
 <script src="/portal/js/cross-promo.js" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
@@ -2025,12 +2026,8 @@ function saveStoryCard() {
   sctx.font = '600 30px Inter, sans-serif';
   sctx.fillText('dopabrain.com/biorhythm/', 540, 1720);
 
-  try {
-    const link = document.createElement('a');
-    link.download = 'biorhythm-card-' + (currentLang || 'en') + '.png';
-    link.href = cardCanvas.toDataURL('image/png');
-    link.click();
-  } catch (e) {}
+  // false: this browser cannot download, so the picture is on screen to be saved by hand.
+  if (!SaveShare.download(SaveShare.png(cardCanvas), 'biorhythm-card-' + (currentLang || 'en') + '.png')) return;
 
   showBioToast(t('share.saved'));
   if (typeof gtag === 'function') {
@@ -2042,16 +2039,21 @@ function saveStoryCard() {
   }
 }
 
-document.getElementById('btnShare').addEventListener('click', () => {
+document.getElementById('btnShare').addEventListener('click', async () => {
   if (!graphData) return;
   const shareUrl = getShareUrl();
   const vals = CYCLES.map((c, i) => t(c.name) + ': ' + (graphData.values[i][15] >= 0 ? '+' : '') + Math.round(graphData.values[i][15]) + '%');
   const text = `🌀 ${t('title')}\n📅 ${fmtDate(graphData.today)}\n\n${vals.join('\n')}\n\n${shareUrl}`;
   if (navigator.share) {
-    navigator.share({ title: t('title'), text, url: shareUrl }).catch(() => {});
-    if (typeof gtag === 'function') gtag('event', 'share', { method: 'native', content_type: 'biorhythm_card' });
-  } else {
-    navigator.clipboard.writeText(text).catch(() => {});
+    try {
+      await navigator.share({ title: t('title'), text, url: shareUrl });
+      if (typeof gtag === 'function') gtag('event', 'share', { method: 'native', content_type: 'biorhythm_card' });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  if (await SaveShare.copy(text)) {
     showBioToast(t('share.copied'));
     if (typeof gtag === 'function') gtag('event', 'share', { method: 'copy', content_type: 'biorhythm_card' });
   }
