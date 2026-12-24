@@ -1653,8 +1653,6 @@ function calculate(){
   const todayStatuses = CYCLES.map((_, ci) => getStatus(graphData.values[ci][15]));
   const hasCriticalToday = todayStatuses.includes('critical');
   const peakCount = todayStatuses.filter(s => s === 'high').length;
-  const resultType = hasCriticalToday ? 'critical_transition' : (peakCount >= 2 ? 'peak_sync' : 'steady_cycle');
-  graphData.resultType = resultType;
 
   // One count per date entered: picking a date and pressing the button both run this, and a saved date reopens by itself.
   const input = birthInput + (graphData.partnerBirth ? '+' + partnerInput : '');
@@ -1664,7 +1662,7 @@ function calculate(){
     if(graphData.partnerBirth) gtag('event','biorhythm_compat');
     gtag('event','test_start',{event_category:'biorhythm',app_name:'biorhythm'});
     gtag('event','calculate_biorhythm');
-    gtag('event','test_complete',{event_category:'biorhythm',app_name:'biorhythm',result_type:resultType});
+    gtag('event','test_complete',{event_category:'biorhythm',app_name:'biorhythm'});
     gtag('event','engagement',{event_category:'biorhythm',event_label:'first_interaction'});
   }
 
@@ -1924,7 +1922,6 @@ function renderCuratedResources() {
         gtag('event', 'curated_resource_click', {
           app_name: 'biorhythm',
           resource_key: link.getAttribute('data-resource-key'),
-          result_type: graphData.resultType || 'steady_cycle',
           content_locale: lang,
           cta_surface: 'curated_resources'
         });
@@ -2040,7 +2037,6 @@ function saveStoryCard() {
     gtag('event', 'save_image', {
       event_category: 'biorhythm',
       app_name: 'biorhythm',
-      result_type: graphData.resultType || 'steady_cycle',
       save_surface: 'result_story_1080x1920'
     });
   }
