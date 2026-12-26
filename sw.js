@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biorhythm-v23-turning-days';
+const CACHE_NAME = 'biorhythm-v24-store';
 const ASSETS = [
   './',
   './index.html',
