@@ -1,8 +1,9 @@
-const CACHE_NAME = 'biorhythm-v22-phase-ideas';
+const CACHE_NAME = 'biorhythm-v23-turning-days';
 const ASSETS = [
   './',
   './index.html',
   './js/i18n.js',
+  './js/cycle.js?v=20261226a',
   './manifest.json',
   './icon-192.svg',
   './icon-512.svg'
